@@ -1,4 +1,4 @@
-const CACHE = "pimG-v7";
+const CACHE = "pimG-v8";
 const FILES = ["./", "index.html", "questions.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
