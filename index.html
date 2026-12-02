@@ -505,7 +505,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="",RESULTS_KEY="pimG-2026",APPV="pimG-v2";
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v2";
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -562,8 +562,8 @@ const mlist=()=>st.get("mist:"+P.code,[]);
 function practice(){const l=mlist(),pool=[];LEVELS.forEach(lv=>lv.qs.forEach(q=>{if(l.indexOf(hq(q))>=0)pool.push({...q,tip:lv.tip})}));
   if(!pool.length){home();return}start({id:"mist",title:"Εξάσκηση στα λάθη μου",sc:"const",tip:"Ξαναδιάβασε τη θεωρία της ενότητας.",qs:pool},pool)}
 const KSUB=[{k:"kent",n:"Κεντρικές και Ελαστικές",d:"Ορμή, ελαστικές και πλαστικές",e:"🎱",g:"#c2410c,#FB923C",nn:2},{k:"plag",n:"Πλάγιες Κρούσεις",d:"Ορμή σε δύο άξονες",e:"↗️",g:"#9d174d,#F472B6",nn:2},{k:"all",n:"Συνδυαστικές",d:"Όλα μαζί",e:"🎯",g:"#ff6b6b,#FF9A4D"}];
-const SRCF={tr:q=>!!q.tr,sch:q=>q.src==="σχ"},srcPref=()=>{try{return st.get("srcf:"+P.code,"all")}catch(e){return"all"}};
-const srcRow=sf=>`<div style="color:var(--mute);font-size:13px;margin:4px 0 2px">Ερωτήσεις από:</div><div class="chips" style="margin:0 0 12px"><button class="chip${sf==="all"?" on":""}" data-sf="all">Όλες</button><button class="chip${sf==="tr"?" on":""}" data-sf="tr">🏦 Τράπεζα Θεμάτων</button><button class="chip${sf==="sch"?" on":""}" data-sf="sch">📘 Σχολικό</button></div>`;
+const SRCF={tr:q=>!!q.tr,pan:q=>!!q.pan,sch:q=>q.src==="σχ"},srcPref=()=>{try{return st.get("srcf:"+P.code,"all")}catch(e){return"all"}};
+const srcRow=sf=>`<div style="color:var(--mute);font-size:13px;margin:4px 0 2px">Ερωτήσεις από:</div><div class="chips" style="margin:0 0 12px"><button class="chip${sf==="all"?" on":""}" data-sf="all">Όλες</button><button class="chip${sf==="tr"?" on":""}" data-sf="tr">🏦 Τράπεζα Θεμάτων</button><button class="chip${sf==="pan"?" on":""}" data-sf="pan">🎓 Πανελλήνιες</button><button class="chip${sf==="sch"?" on":""}" data-sf="sch">📘 Σχολικό</button></div>`;
 const srcBind=(re)=>$.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{st.set("srcf:"+P.code,b.dataset.sf);re()});
 function kinMenu(){clearTimer();setBg("kin");const kin=LEVELS.find(l=>l.id==="kin"),pr=prog(),sf=srcPref();
   $.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">${ICONS.kin}</span></div><h1>Κρούσεις</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`+
@@ -801,14 +801,15 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
 
  /* ---------------- Ελατήριο: ΓΑΤ / φθίνουσα (σώμα, όχι αμάξι) ---------------- */
  if(md==="dyn1"){
-  const m=1,T=1.6,w=2*Math.PI/T,k=m*w*w,AM=.5,BW=44,BH=34;let damp=st.get("herod",1),x=.35,u=0,drag=false,tr=0,A0=.35,tc=[];
+  const m=1,AM=.5,BW=44,BH=34,TS=[2.2,1.6,1.1],KN=["μαλακό","μέτριο","σκληρό"];let ki=st.get("herok",1)%3,w=2*Math.PI/TS[ki],k=m*w*w,damp=st.get("herod",1),x=.35,u=0,drag=false,tr=0,A0=.35,tc=[],lp=[],fu=0;
   const Lam=()=>damp?.35:0,S=()=>W*.2/AM,xe=()=>W*.52-BW/2;
-  bt.innerHTML=`<button id="hdp">${damp?"Απόσβεση: ναι":"Απόσβεση: όχι"}</button>`;
+  bt.innerHTML=`<button id="hk">Ελατήριο: ${KN[ki]}</button><button id="hdp">${damp?"Απόσβεση: ναι":"Απόσβεση: όχι"}</button>`;
+  $$("hk").onclick=e=>{e.stopPropagation();ki=(ki+1)%3;st.set("herok",ki);w=2*Math.PI/TS[ki];k=m*w*w;$$("hk").textContent="Ελατήριο: "+KN[ki];A0=Math.sqrt(x*x+u*u/(w*w));tr=t;tc=[]};
   $$("hdp").onclick=e=>{e.stopPropagation();damp=damp?0:1;st.set("herod",damp);$$("hdp").textContent=damp?"Απόσβεση: ναι":"Απόσβεση: όχι";A0=Math.sqrt(x*x+u*u/(w*w));tr=t};
   const px2x=cx=>{const r=h.getBoundingClientRect();return Math.max(-AM,Math.min(AM,((cx-r.left)-BW/2-xe())/S()))};
-  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}drag=true;x=px2x(e.clientX);u=0};
-  cv.onpointermove=e=>{if(drag){x=px2x(e.clientX);u=0}};
-  const up=()=>{if(!drag)return;drag=false;A0=Math.abs(x);tr=t;tc=[]};cv.onpointerup=up;cv.onpointercancel=up;
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}drag=true;x=px2x(e.clientX);u=0;lp=[{t:performance.now(),x}]};
+  cv.onpointermove=e=>{if(drag){x=px2x(e.clientX);u=0;lp.push({t:performance.now(),x});if(lp.length>6)lp.shift()}};
+  const up=()=>{if(!drag)return;drag=false;const a=lp[0],b=lp[lp.length-1];fu=0;if(a&&b&&performance.now()-b.t<120&&b.t-a.t>20)fu=Math.max(-1.4,Math.min(1.4,(b.x-a.x)/((b.t-a.t)/1e3)));u=fu;A0=Math.sqrt(x*x+u*u/(w*w));tr=t;tc=[]};cv.onpointerup=up;cv.onpointercancel=up;
   frame=dt=>{if(!drag){const n=6,d=dt/n;for(let i=0;i<n;i++){const al=-(k/m)*x-2*Lam()*u;u+=al*d;x+=u*d}}
    tc.push({t,x});if(tc.length>600)tc.shift();const al=drag?-(k/m)*x:-(k/m)*x-2*Lam()*u;
    ground();const gy=GY(),sy=gy-BH/2,wx=10,bx=xe()+x*S();
@@ -821,14 +822,16 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
    const y0=94,ys=13/AM,tw=5,X0=W*.3,X1=W-8;g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=1;g.beginPath();g.moveTo(X0,y0);g.lineTo(X1,y0);g.stroke();txt("x",X0-10,y0-10);txt("t",X1-6,y0+12);
    if(damp&&A0>.01&&!drag){g.setLineDash([3,4]);g.strokeStyle="rgba(255,255,255,.4)";[1,-1].forEach(s=>{g.beginPath();let f=true;for(let i=0;i<=40;i++){const tt=t-tw+tw*i/40;if(tt<tr)continue;const X=X0+(X1-X0)*(i/40),Y=y0-s*A0*Math.exp(-Lam()*(tt-tr))*ys;f?g.moveTo(X,Y):g.lineTo(X,Y);f=false}g.stroke()});g.setLineDash([])}
    g.strokeStyle=col;g.lineWidth=2;g.beginPath();let f=true;tc.forEach(p=>{if(p.t<t-tw)return;const X=X0+(X1-X0)*((p.t-(t-tw))/tw),Y=y0-p.x*ys;f?g.moveTo(X,Y):g.lineTo(X,Y);f=false});g.stroke();
-   if(!drag&&Math.abs(x)<.004&&Math.abs(u)<.01)txt("↔ Σύρε το σώμα και άφησέ το",W*.62,y0+4,"rgba(255,255,255,.85)","700 12px system-ui","center");
+   if(!drag&&Math.abs(x)<.004&&Math.abs(u)<.01)txt("↔ Σύρε το σώμα και άφησέ το (ή πέταξέ το)",W*.5,y0+30,"rgba(255,255,255,.85)","700 12px system-ui","center");
+   {const Kn=.5*m*u*u,Un=.5*k*x*x,Em=.5*k*AM*AM,sc=30/(Em*1.3),bx0=W-58,yb=gy-6;[[Kn,"#9fd3ff","K",0],[Un,col,"U",22]].forEach(([v,c,l,dx])=>{const hh=Math.min(34,v*sc);g.fillStyle=c;g.fillRect(bx0+dx,yb-hh,14,hh);txt(l,bx0+dx+7,yb-38,"rgba(255,255,255,.8)","700 10px system-ui","center")});const eh=Math.min(34,(Kn+Un)*sc);g.setLineDash([3,3]);g.strokeStyle="rgba(255,255,255,.7)";g.lineWidth=1;g.beginPath();g.moveTo(bx0-3,yb-eh);g.lineTo(bx0+39,yb-eh);g.stroke();g.setLineDash([])}
    rd.innerHTML=`<b>${drag?"Το κρατάς":damp?"Φθίνουσα ταλάντωση":"ΓΑΤ (χωρίς τριβές)"}</b> · α = ${f2(al)} m/s²<br>x = ${f2(x)} m · u = ${f2(u)} m/s`}}
 
  /* ---------------- Κύλιση χωρίς ολίσθηση ---------------- */
  else if(md==="dyn2"){
-  const US=[.5,1,1.5,2],Rm=.3,Rp=34;let x=-Rp,trail=[];const u=()=>US[st.get("heru",1)%US.length],S=()=>W*.16;
+  const US=[.5,1,1.5,2],Rm=.3,Rp=34;let x=-Rp,trail=[],gd=false;const u=()=>US[st.get("heru",1)%US.length],S=()=>W*.16;
   bt.innerHTML=`<button id="hu">u<sub>cm</sub> = ${f1(u())} m/s</button>`;cyc("hu","heru",US,v=>`u<sub>cm</sub> = ${f1(v)} m/s`,()=>{trail=[]},1);
-  frame=dt=>{x+=u()*S()*dt;if(x>W+Rp){x=-Rp;trail=[]}const gy=GY(),cy=gy-Rp,th=x/Rp;ground();
+  const gx=e=>e.clientX-h.getBoundingClientRect().left;cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}gd=true;x=gx(e)};cv.onpointermove=e=>{if(gd)x=Math.max(-Rp,Math.min(W+Rp,gx(e)))};cv.onpointerup=cv.onpointercancel=()=>{gd=false};
+  frame=dt=>{if(!gd)x+=u()*S()*dt;if(x>W+Rp){x=-Rp;trail=[]}const gy=GY(),cy=gy-Rp,th=x/Rp;ground();
    /* ίχνος σημείου της περιφέρειας (κυκλοειδής) */const px=x-Rp*Math.sin(th),py=cy+Rp*Math.cos(th);trail.push([px,py]);if(trail.length>400)trail.shift();
    g.strokeStyle="rgba(255,255,255,.35)";g.setLineDash([2,4]);g.lineWidth=1.5;g.beginPath();trail.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([]);
    g.fillStyle="#2a2f3a";g.beginPath();g.arc(x,cy,Rp,0,7);g.fill();g.strokeStyle="#c9cdd3";g.lineWidth=4;g.beginPath();g.arc(x,cy,Rp-2,0,7);g.stroke();
@@ -836,13 +839,15 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
    g.fillStyle="#ff6b6b";g.beginPath();g.arc(px,py,4,0,7);g.fill();
    const L=u()*16;arrow(x,cy,L,0,"#9fd3ff");arrow(x,cy-Rp,2*L,0,col);g.fillStyle="#fff";g.beginPath();g.arc(x,gy,3.5,0,7);g.fill();
    txt("u",x+L+3,cy+4,"#9fd3ff","700 11px system-ui");txt("2u",x+2*L+3,cy-Rp+4,col,"700 11px system-ui");txt("0",x+6,gy-4,"#fff","700 11px system-ui");
+   if(t<6&&!gd)txt("↔ Σύρε τον τροχό · κυλίεται μόνος όταν τον αφήσεις",W*.5,gy-Rp-48,"rgba(255,255,255,.8)","700 11px system-ui","center");
    rd.innerHTML=`<b>Κύλιση χωρίς ολίσθηση</b> · ω = ${f2(u()/Rm)} rad/s<br>Πάνω σημείο 2u<sub>cm</sub> · επαφή 0 · R = 0,3 m`}}
 
  /* ---------------- Εγκάρσιο κύμα σε σχοινί ---------------- */
  else if(md==="en"){
-  const FS=[.5,1,1.5],LS=[.8,1.2,1.6],PX=100;const f=()=>FS[st.get("herf",1)%FS.length],lam=()=>LS[st.get("herl",1)%LS.length];
+  const FS=[.5,1,1.5],LS=[.8,1.2,1.6],PX=100;let sel=null,Amp=20,dr=false,sy=0,a0=20;const f=()=>FS[st.get("herf",1)%FS.length],lam=()=>LS[st.get("herl",1)%LS.length];
   bt.innerHTML=`<button id="hf">f = ${f1(f())} Hz</button><button id="hl">λ = ${f1(lam())} m</button>`;cyc("hf","herf",FS,v=>`f = ${f1(v)} Hz`,null,1);cyc("hl","herl",LS,v=>`λ = ${f1(v)} m`,null,1);
-  frame=()=>{const y0=GY()-34,A=20,N=Math.floor(W/9),hi=Math.floor(N*.45);
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}dr=true;sy=e.clientY;a0=Amp;sel=Math.max(0,Math.round((e.clientX-h.getBoundingClientRect().left)/9))};cv.onpointermove=e=>{if(dr)Amp=Math.max(8,Math.min(34,a0+(sy-e.clientY)/2))};cv.onpointerup=cv.onpointercancel=()=>{dr=false};
+  frame=()=>{const y0=GY()-34,A=Amp,N=Math.floor(W/9),hi=sel===null?Math.floor(N*.45):Math.min(N,sel);
    g.strokeStyle="rgba(255,255,255,.15)";g.lineWidth=1;g.beginPath();g.moveTo(0,y0);g.lineTo(W,y0);g.stroke();
    const Y=xp=>y0-A*Math.sin(2*Math.PI*(f()*t-xp/(lam()*PX)));
    g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();for(let xp=0;xp<=W;xp+=3){xp?g.lineTo(xp,Y(xp)):g.moveTo(xp,Y(xp))}g.stroke();
@@ -850,15 +855,17 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
    const xh=hi*9;g.setLineDash([3,3]);g.strokeStyle="rgba(255,107,107,.6)";g.beginPath();g.moveTo(xh,y0-A-6);g.lineTo(xh,y0+A+6);g.stroke();g.setLineDash([]);
    arrow(W-70,y0-A-14,40,0,"#9fd3ff",2);txt("διάδοση",W-70,y0-A-20,"#9fd3ff");
    const l=lam()*PX,x1=W*.12,x2=x1+l;g.strokeStyle="rgba(255,255,255,.5)";g.lineWidth=1;g.beginPath();g.moveTo(x1,y0+A+12);g.lineTo(x2,y0+A+12);g.stroke();[x1,x2].forEach(xx=>{g.beginPath();g.moveTo(xx,y0+A+8);g.lineTo(xx,y0+A+16);g.stroke()});txt("λ",(x1+x2)/2-3,y0+A+11,"rgba(255,255,255,.8)","700 11px system-ui");
-   rd.innerHTML=`<b>Εγκάρσιο κύμα</b> · u = λ·f = ${f2(lam()*f())} m/s<br>Το κόκκινο σημείο δεν ταξιδεύει με το κύμα`}}
+   if(sel===null)txt("Άγγιξε ένα σημείο · σύρε πάνω/κάτω για το πλάτος",W*.5,GY()-4,"rgba(255,255,255,.8)","700 11px system-ui","center");
+   rd.innerHTML=`<b>Εγκάρσιο κύμα</b> · u = λ·f = ${f2(lam()*f())} m/s<br>Το κόκκινο σημείο ταλαντώνεται, δεν ταξιδεύει`}}
 
  /* ---------------- Φορτίο σε μαγνητικό πεδίο (Lorentz) ---------------- */
  else if(md==="hm"){
-  const BS=[1,2,3];let ph=0;const B=()=>BS[st.get("herb",0)%BS.length],sg=()=>st.get("herq",0)?-1:1;
+  const BS=[1,2,3];let ph=0,ox=null,oy=null,mv=0,sx=0,sy=0,dg=false;const B=()=>BS[st.get("herb",0)%BS.length],sg=()=>st.get("herq",0)?-1:1;
   bt.innerHTML=`<button id="hb">B = ${B()} T</button><button id="hq">${sg()>0?"q > 0":"q < 0"}</button>`;cyc("hb","herb",BS,v=>`B = ${v} T`);
   $$("hq").onclick=e=>{e.stopPropagation();st.set("herq",st.get("herq",0)?0:1);$$("hq").textContent=sg()>0?"q > 0":"q < 0"};
-  frame=dt=>{const cx=W*.55,cy=GY()-44,R=42/B(),om=2.4*B()/1;ph+=sg()*om*dt*(-1);
-   g.fillStyle="rgba(255,255,255,.3)";g.font="600 11px system-ui";g.textAlign="center";for(let xx=14;xx<W;xx+=26)for(let yy=88;yy<H-6;yy+=22)g.fillText("×",xx,yy);g.textAlign="start";txt("B (προς τα μέσα)",8,H-8,"rgba(255,255,255,.6)");
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}dg=true;mv=0;sx=e.clientX;sy=e.clientY};cv.onpointermove=e=>{if(!dg)return;mv=Math.max(mv,Math.hypot(e.clientX-sx,e.clientY-sy));if(mv>8){const r=h.getBoundingClientRect();ox=Math.max(52,Math.min(W-52,e.clientX-r.left));oy=Math.max(96,Math.min(H-46,e.clientY-r.top))}};cv.onpointerup=()=>{if(dg&&mv<8){st.set("herq",st.get("herq",0)?0:1);$$("hq").textContent=sg()>0?"q > 0":"q < 0"}dg=false};cv.onpointercancel=()=>{dg=false};
+  frame=dt=>{const cx=ox===null?W*.55:ox,cy=oy===null?GY()-44:oy,R=42/B(),om=2.4*B()/1;ph+=sg()*om*dt*(-1);
+   g.fillStyle="rgba(255,255,255,.3)";g.font="600 11px system-ui";g.textAlign="center";for(let xx=14;xx<W;xx+=26)for(let yy=88;yy<H-6;yy+=22)g.fillText("×",xx,yy);g.textAlign="start";txt("B (προς τα μέσα)",8,H-8,"rgba(255,255,255,.6)");txt("Σύρε το φορτίο · άγγιξε: αλλαγή q",W-8,H-8,"rgba(255,255,255,.7)","600 10px system-ui","end");
    g.setLineDash([3,4]);g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=1;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();g.setLineDash([]);
    const px=cx+R*Math.cos(ph),py=cy+R*Math.sin(ph),tx=-Math.sin(ph)*(-sg()),ty=Math.cos(ph)*(-sg());
    arrow(px,py,tx*30,ty*30,"#9fd3ff");arrow(px,py,(cx-px)/R*24,(cy-py)/R*24,col);
@@ -868,39 +875,45 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
 
  /* ---------------- Φωτοηλεκτρικό φαινόμενο ---------------- */
  else if(md==="kv"){
-  const FS=[4,6,8,10],CL=["#ff4d4d","#3ddc84","#8a5cff","#c9b8ff"],IS=[1,2,3],PHI=2.3,HEV=4.136e-15;let ph=[],el=[],acc=0;
+  const FS=[4,6,8,10],CL=["#ff4d4d","#3ddc84","#8a5cff","#c9b8ff"],IS=[1,2,3],PHI=2.3,HEV=4.136e-15;let ph=[],el=[],acc=0,nEl=0;
   const fi=()=>st.get("herp",1)%FS.length,ii=()=>st.get("heri",0)%IS.length,E=()=>HEV*FS[fi()]*1e14,K=()=>E()-PHI;
   bt.innerHTML=`<button id="hp">f = ${FS[fi()]}·10<sup>14</sup> Hz</button><button id="hi">Ένταση ${IS[ii()]}</button>`;
-  cyc("hp","herp",FS,v=>`f = ${v}·10<sup>14</sup> Hz`,()=>{ph=[]},1);cyc("hi","heri",IS,v=>`Ένταση ${v}`);
+  cyc("hp","herp",FS,v=>`f = ${v}·10<sup>14</sup> Hz`,()=>{ph=[];nEl=0},1);cyc("hi","heri",IS,v=>`Ένταση ${v}`);
+  cv.onpointerdown=e=>{e.preventDefault();const lx=W*.12,ly=GY()-60;for(let i=0;i<5;i++)ph.push({x:lx+10,y:ly+6,d:-i*16})};
   frame=dt=>{const gy=GY(),plx=W*.7,lx=W*.12,ly=gy-60;acc+=dt*IS[ii()]*3;
    while(acc>1){acc-=1;ph.push({x:lx+10,y:ly+6,d:0})}
    g.fillStyle="#ffd166";g.beginPath();g.arc(lx,ly,10,0,7);g.fill();g.fillStyle="#5b6474";g.fillRect(lx-6,ly+9,12,8);
    g.fillStyle="#9aa3b2";g.fillRect(plx,gy-56,10,56);txt("Na",plx-2,gy-60,"rgba(255,255,255,.7)");
    const tx=plx-(lx+10),ty=(gy-28)-(ly+6),Ld=Math.hypot(tx,ty);
-   ph=ph.filter(p=>{p.d+=dt*160;if(p.d>=Ld){if(K()>0)el.push({x:plx+10,y:gy-28+(Math.random()-.5)*36,vx:Math.sqrt(K())*90,vy:(Math.random()-.5)*30});return false}
+   ph=ph.filter(p=>{p.d+=dt*160;if(p.d<0)return true;if(p.d>=Ld){if(K()>0){nEl++;el.push({x:plx+10,y:gy-28+(Math.random()-.5)*36,vx:Math.sqrt(K())*90,vy:(Math.random()-.5)*30})}return false}
     const bx=lx+10+tx*p.d/Ld,by=ly+6+ty*p.d/Ld,nx=-ty/Ld,ny=tx/Ld;g.strokeStyle=CL[fi()];g.lineWidth=2;g.beginPath();for(let s=-10;s<=10;s+=2){const ww=4*Math.sin(s*(.5+fi()*.25)+t*20);const X=bx+tx/Ld*s+nx*ww,Y=by+ty/Ld*s+ny*ww;s===-10?g.moveTo(X,Y):g.lineTo(X,Y)}g.stroke();return true});
    el=el.filter(e=>{e.x+=e.vx*dt;e.y+=e.vy*dt;g.fillStyle="#5aa9ff";g.beginPath();g.arc(e.x,e.y,3.5,0,7);g.fill();return e.x<W+6});
-   rd.innerHTML=`<b>Φωτοηλεκτρικό</b> · h·f = ${f2(E())} eV · φ = 2,3 eV<br>${K()>0?`K<sub>max</sub> = h·f − φ = ${f2(K())} eV`:"h·f < φ: κανένα ηλεκτρόνιο, όση ένταση κι αν βάλεις"}`}}
+   rd.innerHTML=`<b>Φωτοηλεκτρικό</b> · h·f = ${f2(E())} eV · φ = 2,3 eV<br>${K()>0?`K<sub>max</sub> = h·f − φ = ${f2(K())} eV · ηλεκτρόνια: ${nEl}`:"h·f < φ: κανένα ηλεκτρόνιο, όση ένταση κι αν βάλεις"}`}}
 
  /* ---------------- Κρούση: ελαστική ή πλαστική (με το αμάξι σου) ---------------- */
  else{
-  const MS=[1,2,3];let typ=st.get("hert","el"),mi=st.get("herm",1)%MS.length,ph="idle",x1=0,v1=0,x2=0,v2=0,tt=0,fl=0,res="";
+  const MS=[1,2,3];let typ=st.get("hert","el"),mi=st.get("herm",1)%MS.length,ph="idle",x1=0,v1=0,x2=0,v2=0,tt=0,fl=0,res="",u0=+st.get("herou",1)||1,pull=false,sx=0;
   const S=()=>W*.32,BW=44,BH=26,reset=()=>{ph="idle";x1=W*.06;x2=W*.55;v1=0;v2=0;fl=0;res=""};reset();
   const lbl=()=>`<button id="hty">${typ==="el"?"Ελαστική":"Πλαστική"}</button><button id="hms">m<sub>2</sub> = ${MS[mi]===1?"":MS[mi]}m<sub>1</sub></button><button id="hgo">▶</button>`;
   const bind=()=>{bt.innerHTML=lbl();$$("hty").onclick=e=>{e.stopPropagation();typ=typ==="el"?"pl":"el";st.set("hert",typ);reset();bind()};$$("hms").onclick=e=>{e.stopPropagation();mi=(mi+1)%MS.length;st.set("herm",mi);reset();bind()};$$("hgo").onclick=e=>{e.stopPropagation();go()}};
-  const go=()=>{reset();ph="run";v1=1;tt=0};bind();cv.onpointerdown=()=>{if(ph!=="run")go()};
+  const go=()=>{reset();ph="run";v1=u0;tt=0};bind();
+  cv.onpointerdown=e=>{if(ph==="run")return;try{cv.setPointerCapture(e.pointerId)}catch(z){}pull=true;sx=e.clientX;reset()};
+  cv.onpointermove=e=>{if(pull)u0=Math.max(.5,Math.min(2.5,+(.5+(sx-e.clientX)/60).toFixed(1)))};
+  cv.onpointerup=()=>{if(!pull)return;pull=false;st.set("herou",u0);go()};cv.onpointercancel=()=>{pull=false};
   frame=dt=>{const m1=1,m2=MS[mi],cw=CW();
    if(ph!=="idle"){x1+=v1*S()*dt;x2+=v2*S()*dt;tt+=dt}
    if(ph==="run"&&x1+cw-6>=x2){x1=x2-cw+6;ph="after";fl=1;try{sfx&&sfx.hit&&sfx.hit()}catch(z){}
-    if(typ==="el"){v2=2*m1/(m1+m2);v1=(m1-m2)/(m1+m2)}else{v1=v2=m1/(m1+m2)}
-    const Kb=.5*m1,Ka=.5*m1*v1*v1+.5*m2*v2*v2;res=typ==="el"?"K: διατηρείται":`K: χάνεται ${Math.round((1-Ka/Kb)*100)}%`;tt=0}
+    if(typ==="el"){v2=2*m1*u0/(m1+m2);v1=(m1-m2)*u0/(m1+m2)}else{v1=v2=m1*u0/(m1+m2)}
+    const Kb=.5*m1*u0*u0,Ka=.5*m1*v1*v1+.5*m2*v2*v2;res=typ==="el"?"K: διατηρείται":`K: χάνεται ${Math.round((1-Ka/Kb)*100)}%`;tt=0}
    if(ph==="after"&&tt>2.6)reset();
-   fl=Math.max(0,fl-dt*3);place(x1,ph==="after"&&fl>0?-3*fl:0);spin(Math.abs(v1));ground();const gy=GY();
+   fl=Math.max(0,fl-dt*3);place(x1-(pull?Math.min(14,(u0-.5)*7):0),ph==="after"&&fl>0?-3*fl:0);spin(Math.abs(v1));ground();const gy=GY();
    g.fillStyle="#5b6474";g.fillRect(x2,gy-BH-6,BW,BH);g.fillStyle="#2a2f3a";[x2+9,x2+BW-9].forEach(cx=>{g.beginPath();g.arc(cx,gy-5,5,0,7);g.fill()});
    txt("m₂",x2+BW/2,gy-BH+9,"#fff","700 11px system-ui","center");
    if(fl>0){g.fillStyle=`rgba(255,220,120,${fl})`;g.beginPath();g.arc(x2,gy-20,14+20*(1-fl),0,7);g.fill()}
-   arrow(x1+cw/2,gy-50,v1*46,0,col);arrow(x2+BW/2,gy-BH-14,v2*46,0,"#9fd3ff");
-   rd.innerHTML=ph==="after"?`<b>${typ==="el"?"Ελαστική":"Πλαστική"} κρούση</b> · ${res}<br>u<sub>1</sub>′ = ${f2(v1)}·u · u<sub>2</sub>′ = ${f2(v2)}·u`:`<b>Κρούση</b> · m<sub>1</sub>: το αμάξι σου<br>${ph==="run"?"u<sub>1</sub> = u · u<sub>2</sub> = 0":"Πάτα ▶ ή άγγιξε το πάνελ"}`}}
+   if(pull){arrow(x1+cw/2,gy-50,u0*30,0,col,3);txt(`u₁ = ${f1(u0)} m/s`,x1+cw/2+u0*30+6,gy-46,col,"700 11px system-ui")}
+   if(ph==="idle"&&!pull)txt("↞ Τράβα το αμάξι προς τα πίσω και άφησέ το",W*.5,gy-62,"rgba(255,255,255,.85)","700 11px system-ui","center");
+   else if(ph!=="idle"){arrow(x1+cw/2,gy-50,v1*30,0,col);arrow(x2+BW/2,gy-BH-14,v2*30,0,"#9fd3ff")}
+   rd.innerHTML=ph==="after"?`<b>${typ==="el"?"Ελαστική":"Πλαστική"} κρούση</b> · ${res}<br>u<sub>1</sub>′ = ${f2(v1)} m/s · u<sub>2</sub>′ = ${f2(v2)} m/s`:`<b>Κρούση</b> · m<sub>1</sub>: το αμάξι σου<br>${ph==="run"?`u<sub>1</sub> = ${f1(u0)} m/s · u<sub>2</sub> = 0`:pull?`u<sub>1</sub> = ${f1(u0)} m/s · άφησέ το για εκτόξευση`:`u<sub>1</sub> = ${f1(u0)} m/s · πάτα ▶ για επανάληψη`}`}}
  HS.raf=requestAnimationFrame(loop)}
 function mascotReact(ok){try{if(document.querySelector(".hero")||typeof S!=="object"||!S||!S.qs)return;let e=document.getElementById("msc");if(e)e.remove();e=document.createElement("div");e.id="msc";e.className="msc "+(ok?"ok":"bad");e.innerHTML=drvFace(null,ok?"ok":"bad")+`<b>${ok?["✓","⚡","🔥","👏"][Math.floor(Math.random()*4)]:"💭"}</b>`;document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}catch(x){}}
 const applyFs=()=>{try{document.body.classList.toggle("fbig",!!st.get("fsz",0))}catch(e){}};
@@ -1172,7 +1185,7 @@ const E={
 "📈":`<path d="M3.4 3.4v17.2h17.2" fill="none" stroke="${gr}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 16.4l4.2-4.6 3.2 2.6 5.2-6.6" fill="none" stroke="${gn}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.6 7.8h3.8v3.8" fill="none" stroke="${gn}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
 "📲":null,
 "📱":`<rect x="6.6" y="2" width="10.8" height="20" rx="2.6" fill="${n}" stroke="${gr}" stroke-width="1.6"/><rect x="8.2" y="4.6" width="7.6" height="12.6" rx="1" fill="${b}"/><circle cx="12" cy="19.6" r="1" fill="${gr}"/>`,
-"📦":`<path d="M12 2.8l8.6 3.6v11.2L12 21.2 3.4 17.6V6.4z" fill="#D8A765"/><path d="M12 2.8v18.4l8.6-3.6V6.4z" fill="#B98443"/><path d="M3.4 6.4L12 10l8.6-3.6" fill="none" stroke="#8C5F2B" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.4 4.6l8.6 3.6v3.2" fill="none" stroke="${w}" stroke-width="1.8" stroke-linejoin="round" opacity=".85"/>`,
+"📦":`<ellipse cx="12" cy="20.6" rx="8.8" ry="1.4" fill="#000" opacity=".28"/><rect x="3" y="7" width="18" height="13" rx="3.2" fill="#2FA79B"/><path d="M6.2 7h11.6a3.2 3.2 0 0 1 3.2 3.2v.8H3v-.8A3.2 3.2 0 0 1 6.2 7z" fill="#74DDCF"/><rect x="3" y="7" width="18" height="13" rx="3.2" fill="none" stroke="#10504A" stroke-width="1.1"/><text x="12" y="17.6" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-weight="800" font-size="9" fill="#0B3A35">m</text>`,
 "👑":`<path d="M3 8l4.6 4.4L12 5l4.4 7.4L21 8l-2 10.6H5z" fill="${g}" stroke="${go}" stroke-width="1.2" stroke-linejoin="round"/><rect x="5" y="18.2" width="14" height="2.4" rx="1" fill="${go}"/><circle cx="3" cy="7.6" r="1.4" fill="${r}"/><circle cx="12" cy="4.8" r="1.5" fill="${r}"/><circle cx="21" cy="7.6" r="1.4" fill="${r}"/>`,
 "🧭":`<circle cx="12" cy="12" r="9.4" fill="${w}" stroke="${gr}" stroke-width="2"/><path d="M12 12L15.4 5.8 12 4.8z" fill="${r}"/><path d="M12 12L8.6 18.2 12 19.2z" fill="${gr}"/><path d="M12 12l6.2 3.4 1-3.4z" fill="${gr}"/><path d="M12 12l-6.2-3.4-1 3.4z" fill="${gr}"/><path d="M15.4 6.2L12 12l3.6 6.2" fill="none"/><circle cx="12" cy="12" r="1.5" fill="${n}"/>`,
 "🔊":`<path d="M3.4 9.6h3.8l5-4.2v13.2l-5-4.2H3.4z" fill="${gr}"/><path d="M15.4 8.4a5 5 0 0 1 0 7.2M18 5.6a9 9 0 0 1 0 12.8" fill="none" stroke="${b}" stroke-width="2" stroke-linecap="round"/>`,
@@ -2067,7 +2080,7 @@ function quiz(){
   $.innerHTML=`<div class="top">${S.failed?"":`<button class="ex" id="ex">✕ Έξοδος</button>`}<button class="ex" id="sn" aria-label="Ήχοι και δόνηση">${sndOn()?"🔊":"🔇"}</button><button class="ex" id="fxb" aria-label="Τυπολόγιο">📐 Τύποι</button><span class="xp">${S.xp} XP</span></div>
    <div class="qcnt"><b>Ερώτηση ${S.i+1} / ${n}</b><span>${n-S.i-1?"Απομένουν "+(n-S.i-1):"Τελευταία ερώτηση!"}</span></div><div class="track"><div class="dot" id="dot" style="left:calc(${pos}% - ${pos*0.2}px)"><span style="display:inline-block;${vh(S.lv.id)[1]}">${vh(S.lv.id)[0]}</span></div><em>🏁</em></div>
    <div class="combo">${S.hearts!=null?(S.quest&&S.quest.boss?"👹 ":"")+"❤️".repeat(Math.max(S.hearts,0))+"🖤".repeat(Math.max(S.hmax-Math.max(S.hearts,0),0))+(S.streak>1?"  🔥 "+S.streak:""):(S.streak>1?"🔥 Strike "+S.streak:"")}</div>${scene(q,S.lv)}
-   ${S.tl?`<div class="tmr"><i id="tf" class="${S.left<=10?"low":""}" style="width:${S.left/S.tl*100}%"></i><b id="tt">${Math.ceil(S.left)}″</b></div>`:""}${q.tr?`<div class="tr">Τράπεζα Θεμάτων · ${esc(q.tr)}</div>`:""}<div class="q">${qEm(q.q)}</div>${q.svg?`<div class="fig">${q.svg}</div>`:""}`+
+   ${S.tl?`<div class="tmr"><i id="tf" class="${S.left<=10?"low":""}" style="width:${S.left/S.tl*100}%"></i><b id="tt">${Math.ceil(S.left)}″</b></div>`:""}${q.tr?`<div class="tr">Τράπεζα Θεμάτων · ${esc(q.tr)}</div>`:q.pan?`<div class="tr">Πανελλήνιες · ${esc(q.pan)}</div>`:""}<div class="q">${qEm(q.q)}</div>${q.svg?`<div class="fig">${q.svg}</div>`:""}`+
    (q.num?NUMUI(q,right,wr,tm):q.opts.map((o,k)=>`<button class="btn opt${(right||tm)&&k===q.ans?" right":S.dis.has(k)?" wrong":S.hid.has(k)?" gone":""}" data-k="${k}" ${right||tm||S.dis.has(k)||S.hid.has(k)?"disabled":""}>${esc(o)}</button>`).join("")+(PWR(CO)?(!right&&!wr&&!tm&&!S.vpu&&!q.num?`<button class="ex hintb vpb" id="vp">${coImg(CO,"hni")} 🧠 Φυσική Διαίσθηση <small>(1 φορά στο τεστ · δωρεάν)</small></button>`:S.vpq===S.i&&!q.num?`<div class="why">💡 ${esc(q.tip||S.lv.tip||"")}</div>`:""):(CO&&!right&&!wr&&!tm&&q.opts.length>=3&&!S.missed&&!S.hid.size?`<button class="ex hintb" id="hn">${coImg(CO,"hni")} Ρώτα τον ${COMP[CO].g} <small>(−5 XP, ${2-(S.hn||0)} έμειναν)</small></button>`:"")))+
    (right?(CO?`<div class="cbub ok">${coImg(CO)}<div><b>${COMP[CO].n}:</b> ${S.streak>=3&&[3,5,8,10,15,20].indexOf(S.streak)>=0&&!S.missed?coLine(CO,"st",S.streak):coLine(CO,"ok")}<span>${fm(q.why||"")}</span></div></div>`:`<div class="why"><b>Σωστό!</b> ${S.quest?GUIDE[S.quest.w][0]+" "+OKL[S.i%3]+" ":""}${fm(q.why||"")}</div>`)+`<button class="ex fb" id="fb">⚑ Λάθος στην ερώτηση ή διαφωνείς; Στείλε αναφορά</button><button class="btn primary" id="nx">${S.i+1<n?"Επόμενη":"Δες το αποτέλεσμα"}</button>`:
     tm?`<div class="why"><b>⏱ Ο χρόνος τελείωσε.</b> ${dead?"Οι ζωές σου τελείωσαν. ":""}Σωστό: ${esc(q.opts[q.ans])}. ${fm(q.why||"")}</div>${dead?"":`<button class="ex fb" id="fb">⚑ Λάθος στην ερώτηση ή διαφωνείς; Στείλε αναφορά</button><button class="btn primary" id="nx">${S.i+1<n?"Επόμενη":"Δες το αποτέλεσμα"}</button>`}`:
@@ -2102,7 +2115,7 @@ function feedback(q){$.innerHTML=`<h1>Σχόλιο για την ερώτηση<
   $$("bk").onclick=quiz;
   $$("sd").onclick=async()=>{const c=$$("cm").value.trim();if(!c)return;
     if(RESULTS_URL){const m=report({type:"feedback",id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),name:P.name,code:P.code,unit:S.lv.id,qid:q.num?"num":hq(q.orig||q),q:q.q.slice(0,300),tr:q.tr||"",right:(q.o&&q.o[q.a])||"",comment:c.slice(0,1000),v:APPV});$$("sd").disabled=true;$$("sd").textContent="✅ Ευχαριστούμε! "+(navigator.onLine?"Το σχόλιο στάλθηκε.":"Θα σταλεί όταν συνδεθείς.");return}
-    const t=`ΣΧΟΛΙΟ | ${P.name} | ${P.code} | ${S.lv.title}${q.tr?" | Τράπεζα "+q.tr:""} | ${q.q} | Σωστή (σύστημα): ${q.o[q.a]} | ${c}`;
+    const t=`ΣΧΟΛΙΟ | ${P.name} | ${P.code} | ${S.lv.title}${q.tr?" | Τράπεζα "+q.tr:q.pan?" | Πανελλήνιες "+q.pan:""} | ${q.q} | Σωστή (σύστημα): ${q.o[q.a]} | ${c}`;
     try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);$$("sd").textContent="Αντιγράφηκε! Στείλ' το στον καθηγητή"}}catch(e){}};}
 function suggest(){setBg("kin");$.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">💬</span></div><h1>Πρόταση ή πρόβλημα</h1><p>Βρήκες λάθος σε ερώτηση, κάτι που δεν δουλεύει ή έχεις ιδέα για να γίνει καλύτερη η εφαρμογή; Γράψε μας.</p><textarea id="cm" rows="6" placeholder="Τι να διορθώσουμε ή να προσθέσουμε;"></textarea><button class="btn primary" id="sd">Στείλε</button>`;
   $$("bk").onclick=home;
@@ -2462,7 +2475,7 @@ function hostScreen(msg){rstop();document.body.classList.remove("hbig");setBg("k
  <div id="hs2w"><label>Υποκαρτέλα</label><div class="hch" id="hs2"></div></div>
  <label>Δυσκολία</label><div class="hch" id="hd"><button data-v="1">⭐ Εύκολες</button><button data-v="2">⭐⭐ Μέτριες</button><button data-v="3">⭐⭐⭐ Δύσκολες</button></div>
  <label>Τύπος</label><div class="hch" id="ht"><button data-v="tf">Σωστό/Λάθος</button><button data-v="mc">Πολλαπλής επιλογής</button></div>
- <label>Πηγή</label><div class="hch" id="hsr"><button data-v="all">Όλες</button><button data-v="tr">🏦 Τράπεζα Θεμάτων</button><button data-v="sch">📘 Σχολικό</button></div>
+ <label>Πηγή</label><div class="hch" id="hsr"><button data-v="all">Όλες</button><button data-v="tr">🏦 Τράπεζα Θεμάτων</button><button data-v="pan">🎓 Πανελλήνιες</button><button data-v="sch">📘 Σχολικό</button></div>
  <input id="hqs" placeholder="🔎 Αναζήτηση (π.χ. μετατόπιση, βάρος, έργο)" autocomplete="off" value="${esc(H.q)}">
  <div class="hsum"><span id="hcnt"></span><span style="display:flex;gap:6px"><button class="btn ghost" id="hmx" style="width:auto;padding:6px 10px;margin:0">⚖️ Μείγμα 10</button> <button class="btn ghost" id="hrnd" style="width:auto;padding:6px 10px;margin:0">🎲 Τυχαίες</button> <button class="btn ghost" id="hclr" style="width:auto;padding:6px 10px;margin:0">Καθαρισμός</button></span></div>
  <div id="hl"></div>
