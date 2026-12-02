@@ -506,7 +506,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v5";
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v6";
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -544,6 +544,7 @@ function login(){setBg("kin");document.body.classList.add("sg");
   <p class="lgh">Διάλεξε τον κωδικό που θες και θυμήσου τον: τον ξαναγράφεις αν μπεις από άλλη συσκευή. Χωρίς εγγραφή.</p></div>
   <div class="lgt"><span>💥 Κεφ. 1</span><span>🎢 Κεφ. 2</span><span>⚙️ Κεφ. 3</span><span>🌊 Κεφ. 4</span><span>⚡ Κεφ. 5</span><span>⚛️ Κεφ. 6</span></div></div>`;
   if(RESULTS_URL)Promise.race([fetch(RESULTS_URL+(RESULTS_URL.indexOf("?")<0?"?":"&")+"action=schools").then(r=>r.json()),new Promise((_,j)=>setTimeout(j,3000))]).then(d=>{const dl=$$("scl");if(dl&&d&&d.schools)dl.innerHTML=SCHOOLS.concat(d.schools).map(s=>`<option value="${esc(s)}">`).join("")}).catch(()=>{});
+  try{const m=/^#pim=([^|]*)\|(.*)$/.exec(location.hash);if(m){$$("c").value=decodeURIComponent(m[1]).toUpperCase();$$("n").value=decodeURIComponent(m[2]);history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
   $$("go").onclick=async()=>{const name=$$("n").value.trim().slice(0,40),code=$$("c").value.trim().toUpperCase(),sch=$$("sc")?schClean($$("sc").value):((P&&P.school)||""),e=$$("lge"),g=$$("go");e.textContent="";
     if(!name||!code){e.textContent="Συμπλήρωσε όνομα και κωδικό.";return}
     if(!/^[\p{L}\p{N}_-]{3,16}$/u.test(code)){e.textContent="Ο κωδικός πρέπει να έχει 3 έως 16 γράμματα ή αριθμούς (χωρίς κενά).";return}
