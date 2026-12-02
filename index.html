@@ -506,7 +506,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v3";
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v4";
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -562,7 +562,7 @@ const hq=q=>{let x=5381,s=q.q+"|"+q.o[q.a];for(let i=0;i<s.length;i++)x=((x<<5)+
 const mlist=()=>st.get("mist:"+P.code,[]);
 function practice(){const l=mlist(),pool=[];LEVELS.forEach(lv=>lv.qs.forEach(q=>{if(l.indexOf(hq(q))>=0)pool.push({...q,tip:lv.tip})}));
   if(!pool.length){home();return}start({id:"mist",title:"Εξάσκηση στα λάθη μου",sc:"const",tip:"Ξαναδιάβασε τη θεωρία της ενότητας.",qs:pool},pool)}
-const KSUB=[{k:"kent",n:"Κεντρικές και Ελαστικές",d:"Ορμή, ελαστικές και πλαστικές",e:"🎱",g:"#c2410c,#FB923C",nn:2},{k:"plag",n:"Πλάγιες Κρούσεις",d:"Ορμή σε δύο άξονες",e:"↗️",g:"#9d174d,#F472B6",nn:2},{k:"all",n:"Συνδυαστικές",d:"Όλα μαζί",e:"🎯",g:"#ff6b6b,#FF9A4D"}];
+const KSUB=[{k:"kent",n:"Κεντρικές και Ελαστικές",d:"Ορμή και ελαστικές κρούσεις",e:"🎱",g:"#c2410c,#FB923C",nn:2},{k:"anel",n:"Ανελαστικές",d:"Πλαστικές κρούσεις, απώλεια ενέργειας",e:"🧱",g:"#7c2d12,#F59E0B",nn:2},{k:"plag",n:"Πλάγιες Κρούσεις",d:"Ορμή σε δύο άξονες",e:"↗️",g:"#9d174d,#F472B6",nn:2},{k:"all",n:"Συνδυαστικές",d:"Όλα μαζί",e:"🎯",g:"#ff6b6b,#FF9A4D"}];
 const SRCF={tr:q=>!!q.tr,pan:q=>!!q.pan,sch:q=>q.src==="σχ"},srcPref=()=>{try{return st.get("srcf:"+P.code,"all")}catch(e){return"all"}};
 const srcRow=sf=>`<div style="color:var(--mute);font-size:13px;margin:4px 0 2px">Ερωτήσεις από:</div><div class="chips" style="margin:0 0 12px"><button class="chip${sf==="all"?" on":""}" data-sf="all">Όλες</button><button class="chip${sf==="tr"?" on":""}" data-sf="tr">🏦 Τράπεζα Θεμάτων</button><button class="chip${sf==="pan"?" on":""}" data-sf="pan">🎓 Πανελλήνιες</button><button class="chip${sf==="sch"?" on":""}" data-sf="sch">📘 Σχολικό</button></div>`;
 const srcBind=(re)=>$.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{st.set("srcf:"+P.code,b.dataset.sf);re()});
@@ -575,7 +575,7 @@ function kinMenu(){clearTimer();setBg("kin");const kin=LEVELS.find(l=>l.id==="ki
     if(c.k==="all")return start(sf==="all"?kin:{...kin,srcf:sf},null);
     start({...kin,srcf:sf,title:"Κρούσεις · "+c.n,qs:kin.qs.filter(q=>q.sub===c.k),pk:"kin:"+c.k,sub:c.k,numId:"kin_"+c.k,nn:c.nn},null)})});
 }
-const DSUB=[{k:"el",n:"Ελατήριο",d:"Νόμος του Hooke, κρούσεις με ελατήρια",e:"🌀",g:"#365314,#A3E635",nn:2},{k:"gat",n:"Γραμμική Αρμονική Ταλάντωση",d:"x, u, α, ενέργεια, D = m·ω²",e:"📈",g:"#0c4a6e,#38BDF8",nn:2},{k:"epaf",n:"Χάσιμο Επαφής",d:"Σώμα πάνω σε ταλαντούμενο δίσκο",e:"🪀",g:"#581c87,#C084FC",nn:2},{k:"all",n:"Συνδυαστικές",d:"Όλα μαζί",e:"🎯",g:"#ff6b6b,#FF9A4D"}];
+const DSUB=[{k:"gat",n:"ΓΑΤ",d:"Ελατήριο, x, u, α, ενέργεια, χάσιμο επαφής",e:"📈",g:"#0c4a6e,#38BDF8",nn:2},{k:"fth",n:"Φθίνουσες ταλαντώσεις",d:"Απόσβεση, εκθετική μείωση του πλάτους",e:"📉",g:"#365314,#A3E635",nn:2},{k:"exan",n:"Εξαναγκασμένες ταλαντώσεις",d:"Διεγέρτης, συντονισμός",e:"🔔",g:"#581c87,#C084FC",nn:2},{k:"all",n:"Συνδυαστικές",d:"Όλα μαζί",e:"🎯",g:"#ff6b6b,#FF9A4D"}];
 function dynMenu(){clearTimer();setBg("dyn1");const dyn=LEVELS.find(l=>l.id==="dyn1"),pr=prog(),sf=srcPref();
   $.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">${ICONS.dyn1}</span></div><h1>Ταλαντώσεις</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`+
   DSUB.map((c,i)=>{const r=pr[c.k==="all"?"dyn1":"dyn1:"+c.k],ar=c.k==="all"?dyn.qs:dyn.qs.filter(q=>q.sub===c.k),n=sf==="all"?ar.length:ar.filter(SRCF[sf]).length,lk=!subOpen("dyn1",c.k),off=!lk&&sf!=="all"&&n<4;return `<button class="tile${lk?" lkd":off?" off":""}" ${off||lk?"disabled":""} data-k="${c.k}" style="--g:linear-gradient(135deg,${c.g});--i:${i}"><span class="tw">${c.e}</span><span class="ts">${lk?"🔒":stars(r?r.stars:0)}</span><span class="tb"><b>${esc(c.n)}</b><small>${lk?"Σύντομα":esc(c.d)+" · "+(off?"λίγες ερωτήσεις από αυτή την πηγή":n+" ερωτήσεις")}${r?" · Καλύτερο "+r.best+"/20":""}</small></span></button>`}).join("")+`</div>`;
@@ -584,7 +584,32 @@ function dynMenu(){clearTimer();setBg("dyn1");const dyn=LEVELS.find(l=>l.id==="d
     if(c.k==="all")return start(sf==="all"?dyn:{...dyn,srcf:sf},null);
     start({...dyn,srcf:sf,title:"Ταλαντώσεις · "+c.n,qs:dyn.qs.filter(q=>q.sub===c.k),pk:"dyn1:"+c.k,sub:c.k,numId:"dyn_"+c.k,nn:c.nn},null)})});
 }
-const SUBM={kin:()=>kinMenu(),dyn1:()=>dynMenu()};
+const SUBALL={k:"all",n:"Συνδυαστικές",d:"Όλα μαζί",e:"🎯",g:"#ff6b6b,#FF9A4D"};
+const SUBX={
+ dyn2:{t:"Στερεό",s:[{k:"rop",n:"Ροπή δύναμης",d:"Ζεύγος δυνάμεων, ροπή, ισορροπία",e:"🔩",g:"#365314,#A3E635"},{k:"kinm",n:"Κινηματική",d:"Στροφική κίνηση, κύλιση",e:"🛞",g:"#0c4a6e,#38BDF8"},{k:"stro",n:"Στροφορμή",d:"Διατήρηση της στροφορμής",e:"🌀",g:"#581c87,#C084FC"},SUBALL]},
+ en:{t:"Κύματα",s:[{k:"mech",n:"Μηχανικά κύματα",d:"Εξίσωση κύματος, ταχύτητα, φάση",e:"🌊",g:"#0c4a6e,#38BDF8"},{k:"sym",n:"Συμβολή και στάσιμα κύματα",d:"Συμβολή, δεσμοί και κοιλίες",e:"〰️",g:"#365314,#A3E635"},{k:"hmk",n:"Ηλεκτρομαγνητικά κύματα",d:"Ιδιότητες και φάσμα",e:"📡",g:"#581c87,#C084FC"},SUBALL]},
+ hm:{t:"Ηλεκτρομαγνητισμός",s:[
+  {grp:"Μαγνητικό πεδίο",k:"mp",n:"Ηλεκτρομαγνητισμός και μαγνητικό πεδίο",d:"Δυναμικές γραμμές, δύναμη Lorentz",e:"🧲",g:"#6d28d9,#C084FC"},
+  {k:"kykl",n:"Ηλεκτρικά κυκλώματα",d:"Κυκλώματα και ρεύμα",e:"🔌",g:"#0c4a6e,#38BDF8"},
+  {k:"biot",n:"Εφαρμογές Biot–Savart",d:"Κυκλικός αγωγός, σωληνοειδές",e:"⭕",g:"#9d174d,#F472B6"},
+  {k:"amp",n:"Νόμος Ampère",d:"Κυκλοφορία του μαγνητικού πεδίου",e:"♾️",g:"#c2410c,#FB923C"},
+  {k:"lap",n:"Δύναμη Laplace",d:"Δύναμη σε ρευματοφόρο αγωγό",e:"🧭",g:"#365314,#A3E635"},
+  {grp:"ΗΜ Επαγωγή",k:"ep",n:"ΗΜ Επαγωγή",d:"Μαγνητική ροή, Faraday, Lenz",e:"🔄",g:"#7c2d12,#F59E0B"},
+  {k:"euth",n:"Ευθύγραμμος αγωγός σε ΜΠ",d:"Κινούμενος αγωγός, ράγες",e:"📏",g:"#0c4a6e,#38BDF8"},
+  {k:"strf",n:"Στρεφόμενος αγωγός",d:"Περιστροφή πλαισίου ή ράβδου",e:"🎡",g:"#581c87,#C084FC"},
+  {k:"ac",n:"Εναλλασσόμενο ρεύμα",d:"Ενεργός τιμή, πλάτος, ισχύς",e:"⚡",g:"#9d174d,#F472B6"},
+  {k:"auto",n:"Αυτεπαγωγή",d:"Πηνίο, ΗΕΔ από αυτεπαγωγή",e:"🪢",g:"#365314,#A3E635"},SUBALL]}};
+const SUBA={kin:KSUB,dyn1:DSUB,dyn2:SUBX.dyn2.s,en:SUBX.en.s,hm:SUBX.hm.s},SUBT={kin:"Κρούσεων",dyn1:"Ταλαντώσεων",dyn2:"Στερεού",en:"Κυμάτων",hm:"Ηλεκτρομαγνητισμού"},SUBN={kin:"Κρούσεις",dyn1:"Ταλαντώσεις",dyn2:"Στερεό",en:"Κύματα",hm:"Ηλεκτρομαγνητισμός"};
+function subMenuX(id){clearTimer();setBg(id);const X=SUBX[id],lv=LEVELS.find(l=>l.id===id),pr=prog(),sf=srcPref();
+ let h=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">${ICONS[id]}</span></div><h1>${esc(X.t)}</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`;
+ X.s.forEach((c,i)=>{if(c.grp)h+=`<div style="grid-column:1/-1;margin:12px 2px 0;font-weight:800;color:var(--glow);letter-spacing:.3px">${esc(c.grp)}</div>`;
+  const r=pr[c.k==="all"?id:id+":"+c.k],ar=c.k==="all"?lv.qs:lv.qs.filter(q=>q.sub===c.k),n=sf==="all"?ar.length:ar.filter(SRCF[sf]).length,lk=!subOpen(id,c.k),emp=!ar.length,off=!lk&&!emp&&sf!=="all"&&n<4;
+  h+=`<button class="tile${lk||emp?" lkd":off?" off":""}" ${off||lk||emp?"disabled":""} data-k="${c.k}" style="--g:linear-gradient(135deg,${c.g});--i:${i}"><span class="tw">${c.e}</span><span class="ts">${lk?"🔒":emp?"🔜":stars(r?r.stars:0)}</span><span class="tb"><b>${esc(c.n)}</b><small>${lk?"Σύντομα":emp?"Έρχονται ερωτήσεις":esc(c.d)+" · "+(off?"λίγες ερωτήσεις από αυτή την πηγή":n+" ερωτήσεις")}${r?" · Καλύτερο "+r.best+"/20":""}</small></span></button>`});
+ $.innerHTML=h+`</div>`;$$("bk").onclick=home;srcBind(()=>subMenuX(id));
+ $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const c=X.s.find(x=>x.k===b.dataset.k);enter(b,UG(id),()=>{
+  if(c.k==="all")return start(sf==="all"?lv:{...lv,srcf:sf},null);
+  start({...lv,srcf:sf,title:X.t+" · "+c.n,qs:lv.qs.filter(q=>q.sub===c.k),pk:id+":"+c.k,sub:c.k,numId:id+"_"+c.k},null)})});}
+const SUBM={kin:()=>kinMenu(),dyn1:()=>dynMenu(),dyn2:()=>subMenuX("dyn2"),en:()=>subMenuX("en"),hm:()=>subMenuX("hm")};
 /* ===== Σχεδίασε: τοποθέτηση κομματιών σε σκηνές (πρωτότυπο) ===== */
 const DCOL={v:"#FF9A4D",a:"#7fd1ff"},DF='font-family="Arial"',DM='style="fill:var(--mute)"';
 const dCarG=(d,k)=>`<g transform="scale(${d*k},${k})"><rect x="-22" y="-3" width="44" height="12" rx="4" fill="#e0453a"/><path d="M-12 -3L-7 -11H8L14 -3z" fill="#e0453a"/><path d="M-9.5 -4L-6.2 -9H-1V-4zM1 -4V-9H7L10.5 -4z" fill="#bfe3ff"/><circle cx="-12" cy="9" r="4.6" fill="#1b1b1b"/><circle cx="12" cy="9" r="4.6" fill="#1b1b1b"/><circle cx="-12" cy="9" r="1.8" fill="#bbb"/><circle cx="12" cy="9" r="1.8" fill="#bbb"/><rect x="19" y="0" width="3.4" height="3.6" rx="1" fill="#ffe27a"/></g>`;
@@ -2004,7 +2029,7 @@ function qstart(w,k){setBg(w);$.innerHTML=`<div class="top"><button class="ex" i
 async function friendPing(){try{if(!P||!navigator.onLine||!frOk())return;const k="fping:"+P.code;if(Date.now()-st.get(k,0)<36e5)return;st.set(k,Date.now());await lrpc("friend_play",{p_app:"g-lykeiou",p_code:P.code,p_name:P.name})}catch(e){}}
 function start(lv,subset){
   clearTimer();U.s++;U.u[lv.id]=1;U.q=1;lping(true);friendPing();
-  const nn=lv.nn||2,fpool=(!subset&&lv.srcf&&SRCF[lv.srcf])?(p=>p.length>=4?p:null)(lv.qs.filter(SRCF[lv.srcf])):null,base=fpool||subset||(window.NUMQ?shuffle(lv.qs).slice(0,10-nn).concat(NUMQ(lv.numId||lv.id,nn,0)):lv.qs);
+  const nn=lv.nn||2,fpool=(!subset&&lv.srcf&&SRCF[lv.srcf])?(p=>p.length>=4?p:null)(lv.qs.filter(SRCF[lv.srcf])):null,base=fpool||subset||(window.NUMQ?(nm=>shuffle(lv.qs).slice(0,10-nm.length).concat(nm))(NUMQ(lv.numId||lv.id,nn,0)):lv.qs);
   let base2=base;try{if(LEVELS.some(l=>l.id===lv.id)){const wl=mlist(),src=subset||fpool||lv.qs,wr=shuffle(src.filter(q=>!q.num&&wl.indexOf(hq(q))>=0)).slice(0,3),ws=new Set(wr.map(hq));base2=wr.concat(shuffle(base.filter(q=>q.num||!ws.has(hq(q)))).slice(0,10-wr.length))}}catch(e){base2=base}
   const qs=shuffle(base2).slice(0,10).map(q=>{const ord=q.tf||q.num?q.o.map((_,i)=>i):shuffle(q.o.map((_,i)=>i));const uid=LEVELS.some(l=>l.id===lv.id)?lv.id:(typeof UM==="function"?UM()[hq(q)]:null);return{...q,tip:q.tip||(window.TIPFOR&&TIPFOR(uid,q))||undefined,opts:ord.map(i=>q.o[i]),ans:ord.indexOf(q.a),orig:q}});
   S={lv,qs,i:0,ok:0,streak:0,xp:0,wrong:[],state:null,dis:new Set(),missed:false,retry:!!subset};quiz();
@@ -2146,18 +2171,18 @@ function finish(){
     if(S.cmp===undefined)S.cmp=(S.quest||lv.id==="daily")?"":!pr[pk]?`Πρώτη φορά εδώ και ξεκίνησες με ${g}/20. Από εδώ και πέρα ανεβαίνεις!`:g>o.best?`🏅 Νέο προσωπικό ρεκόρ! ${g}/20 (πριν ${o.best}/20, δηλαδή +${g-o.best}).`:g===o.best?`Ίσο με το καλύτερό σου (${o.best}/20). Μια ακόμα και το ξεπερνάς!`:`Το καλύτερό σου εδώ είναι ${o.best}/20. Δες τα λάθη και ξαναδοκίμασε, είσαι κοντά!`;
     pr[pk]={best:Math.max(o.best,g),stars:Math.max(o.stars,s),xp:Math.max(o.xp,S.xp)};st.set("prog:"+P.code,pr);
     st.set("wrong:"+P.code+":"+pk,S.wrong.map(w=>w.q))}
-  if(S.wk===undefined){S.wk=null;const LT=lv.id==="kin"?KSUB:lv.id==="dyn1"?DSUB:null;if(LT&&!S.quest&&lv.id!=="daily"){const cnt={};S.wrong.forEach(w=>{const k=w.q&&w.q.sub;if(k&&k!=="comb"&&k!=="all")cnt[k]=(cnt[k]||0)+1});const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];if(top&&cnt[top]>=2){const c=LT.find(x=>x.k===top);if(c&&!c.dr)S.wk={k:top,n:c.n,c:cnt[top],lv:lv.id,nn:c.nn}}}}
+  if(S.wk===undefined){S.wk=null;const LT=SUBA[lv.id]||null;if(LT&&!S.quest&&lv.id!=="daily"){const cnt={};S.wrong.forEach(w=>{const k=w.q&&w.q.sub;if(k&&k!=="comb"&&k!=="all")cnt[k]=(cnt[k]||0)+1});const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];if(top&&cnt[top]>=2){const c=LT.find(x=>x.k===top);if(c&&!c.dr)S.wk={k:top,n:c.n,c:cnt[top],lv:lv.id,nn:c.nn}}}}
   const ni=LEVELS.findIndex(l=>unitOpen(l.id)&&(!prog()[l.id]||prog()[l.id].stars<3)),nl=ni>=0?LEVELS[ni]:null,nxBtn=nl&&nl.id!==lv.id?`<button class="btn primary" id="nx">▶ Έτοιμος για το επόμενο; ${esc(nl.title)}</button>`:"";
   const qrew=S.quest?(S.qrew||(S.qrew=questReward(s))):"";S.rep=S.rep??report({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),name:P.name,code:P.code,unit:lv.id,sub:lv.sub||undefined,mode:S.quest?"quest":lv.id==="daily"?"daily":S.retry?"mistakes":"round",stage:S.quest?S.quest.i+1:0,g,ok:S.ok,n,xp:S.xp,stars:s,failed:!!S.failed,wrong:S.wrong.map(w=>w.q&&!w.q.num?hq(w.q):"num").slice(0,20),v:APPV});S.dm=S.dm??((S.qs.length>=5&&S.i>=4)?dailyDone():"");$.innerHTML=`<h1>${s===3?"Τέλειο":"Τελείωσες"}, ${esc(voc(P.name))}!</h1><div class="big">${g}<small style="font-size:22px;color:var(--mute)"> /20</small></div>
    <p>${stars(s)} · ${S.ok} σωστές από ${n}</p>${xpCard()}${S.cmp?`<p class="good">${S.cmp}</p>`:""}${S.dm?`<p class="good" style="font-size:14px">${S.dm.split("<br>")[1]||""}</p>`:""}${S.rep?`<p style="color:var(--mute);font-size:14px">${S.rep}</p>`:""}${qrew}
    ${nxBtn}${S.wk?`<div class="card" style="margin:10px 0">🔎 Τα περισσότερα λάθη σου ήταν στην καρτέλα <b>${esc(S.wk.n)}</b> (${S.wk.c}). Άξιζε να τη δουλέψεις ξανά.<button class="btn" id="wk" style="margin-top:8px">Πήγαινε στην καρτέλα «${esc(S.wk.n)}»</button></div>`:""}
    ${S.wrong.length?`<button class="btn" id="rv">Δες τα λάθη μου (${S.wrong.length})</button><button class="btn" id="ag">Ξαναπαίξε μόνο τα λάθη</button>`:""}
-   <button class="btn ghost" id="rd">Παίξε ξανά ${lv.pk?"την καρτέλα":"την ενότητα"}</button>${lv.pk?`<button class="btn ghost" id="km">Άλλη καρτέλα ${lv.id==="dyn1"?"Ταλαντώσεων":"Κρούσεων"}</button>`:""}<button class="btn ghost" id="hm">Αρχική</button>`;
-  if($$("wk"))$$("wk").onclick=()=>{const w=S.wk,L=LEVELS.find(l=>l.id===w.lv);start({...L,title:(w.lv==="kin"?"Κρούσεις · ":"Ταλαντώσεις · ")+w.n,qs:L.qs.filter(q=>q.sub===w.k),pk:w.lv+":"+w.k,sub:w.k,numId:(w.lv==="kin"?"kin_":"dyn_")+w.k,nn:w.nn},null)};
+   <button class="btn ghost" id="rd">Παίξε ξανά ${lv.pk?"την καρτέλα":"την ενότητα"}</button>${lv.pk?`<button class="btn ghost" id="km">Άλλη καρτέλα ${SUBT[lv.id]||"ενότητας"}</button>`:""}<button class="btn ghost" id="hm">Αρχική</button>`;
+  if($$("wk"))$$("wk").onclick=()=>{const w=S.wk,L=LEVELS.find(l=>l.id===w.lv);start({...L,title:(SUBN[w.lv]||"")+" · "+w.n,qs:L.qs.filter(q=>q.sub===w.k),pk:w.lv+":"+w.k,sub:w.k,numId:(w.lv==="kin"?"kin_":w.lv==="dyn1"?"dyn_":w.lv+"_")+w.k,nn:w.nn},null)};
   if($$("nx"))$$("nx").onclick=()=>start(nl,null);
   if($$("rv"))$$("rv").onclick=()=>review(S.wrong,finish);
   if($$("ag"))$$("ag").onclick=()=>start(lv,S.wrong.map(w=>w.q));
-  if($$("bw"))$$("bw").onclick=()=>world(S.quest.w);$$("rd").onclick=()=>start(lv,null);if($$("km"))$$("km").onclick=lv.id==="dyn1"?dynMenu:kinMenu;$$("hm").onclick=home;
+  if($$("bw"))$$("bw").onclick=()=>world(S.quest.w);$$("rd").onclick=()=>start(lv,null);if($$("km"))$$("km").onclick=SUBM[lv.id]||kinMenu;$$("hm").onclick=home;
 }
 
 function review(items,back){
@@ -2483,7 +2508,7 @@ function hostScreen(msg){rstop();document.body.classList.remove("hbig");setBg("k
  <div class="hbar"><div class="hsum"><span style="display:flex;align-items:center;gap:6px">⏱ <select id="htl" style="width:auto;margin:0;padding:6px 8px">${[10,15,20,30,45,60].map(v=>`<option value="${v}"${v===H.tl?" selected":""}>${v}″ / ερώτηση</option>`).join("")}</select></span><span class="hch" style="margin:0"><button id="hmix" class="${H.mix?"on":""}">🔀 Ανακάτεμα σειράς</button></span></div>
  <button class="btn primary" id="hg">▶ Δημιουργία αγώνα</button></div>`;
  const chips=(id,key,num)=>{const el=$$(id);el.querySelectorAll("button").forEach(b=>{const v=num?+b.dataset.v:b.dataset.v;b.classList.toggle("on",H[key].indexOf(v)>=0);b.onclick=()=>{const i=H[key].indexOf(v);i>=0?H[key].splice(i,1):H[key].push(v);if(!H[key].length)H[key].push(v);b.classList.toggle("on",H[key].indexOf(v)>=0);lim=120;draw()}})};
- const subLab=(lid,k)=>{const L=lid==="kin"?KSUB:lid==="dyn1"?DSUB:[],x=L.find(y=>y.k===k);return x?x.n:k==="comb"?"Συνδυαστικές":k};
+ const subLab=(lid,k)=>{const L=SUBA[lid]||[],x=L.find(y=>y.k===k);return x?x.n:k==="comb"?"Συνδυαστικές":k};
  const restr=()=>new Set((H.s||[]).map(k=>k.split(":")[0])),subOk=(l,q)=>{const R=restr();return !R.has(l.id)||(H.s||[]).indexOf(l.id+":"+q.sub)>=0};
  const pool=()=>{const qq=H.q.trim().toLowerCase();return LEVELS.filter(l=>H.u.indexOf(l.id)>=0).flatMap(l=>l.qs.filter(q=>!q.num&&H.d.indexOf(+q.diff||2)>=0&&H.t.indexOf(q.tf?"tf":"mc")>=0&&(!qq||(q.q+" "+q.o.join(" ")).toLowerCase().indexOf(qq)>=0)&&(H.src==="all"||SRCF[H.src](q))&&subOk(l,q)))};
  const cnt=()=>{$$("hcnt").innerHTML=`Επιλεγμένες: <b>${H.sel.length}</b>/${HMAX}`;const g=$$("hg");g.textContent=H.sel.length?`▶ Δημιουργία αγώνα (${H.sel.length} ερωτήσεις)`:"Διάλεξε ερωτήσεις ↑";g.disabled=!H.sel.length;hsSave(H)};
@@ -2524,7 +2549,7 @@ async function hostUnlock(msg){rstop();document.body.classList.remove("hbig");se
  if(!r)return hostUnlock("Δεν υπάρχει σύνδεση. Δοκίμασε ξανά.");
  if(!r.ok){try{sessionStorage.removeItem("hsec")}catch(e){}return hostScreen("Λάθος κωδικός καθηγητή.")}
  let R=(r.rows||[]).slice(),cur="*",extra=[];try{cur=sessionStorage.getItem("hsch")||"*"}catch(e){}
- const BASE=Object.keys(CHAL_Q),PRE=["ΓΕΛ Μουδανιών","ΓΕΛ Ν. Τρίγλιας"],SUBS={dyn1:DSUB},lc=x=>String(x).toLowerCase();
+ const BASE=Object.keys(CHAL_Q),PRE=["ΓΕΛ Μουδανιών","ΓΕΛ Ν. Τρίγλιας"],SUBS=SUBA,lc=x=>String(x).toLowerCase();
  const has=(sc,u)=>R.some(x=>lc(x.s)===lc(sc)&&x.u===u);
  const schools=()=>{const o=["*"];[...PRE,...R.map(x=>x.s).filter(x=>x!=="*"),...extra].forEach(x=>{if(!o.some(y=>lc(y)===lc(x)))o.push(x)});if(!o.some(y=>lc(y)===lc(cur)))o.push(cur);return o};
  const nm=x=>x==="*"?"🌍 Όλα τα σχολεία":"🏫 "+x;
