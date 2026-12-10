@@ -40,6 +40,7 @@ input{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);
 .q .qw{font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.q .qw.t{text-decoration-color:#5dff9b}.q .qw.f{text-decoration-color:#ff7b7b}
 .opt.right{border-color:var(--ok);background:rgba(76,217,160,.14)}.opt.wrong{border-color:var(--bad);background:rgba(255,122,107,.14)}
 .why{border-left:4px solid var(--glow);padding:4px 12px;margin:4px 0 14px}
+.fxd{margin:6px 0}.fxd summary{cursor:pointer;padding:12px 6px;font-size:17px;font-weight:700;color:var(--glow)}
 .why sub{font-size:.72em;line-height:0}
 .dz{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:6px;margin:0 0 10px;color:var(--text)}
 .dz svg{width:100%;height:auto;display:block;-webkit-user-select:none;user-select:none}
@@ -588,7 +589,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v30";
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v31";
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -652,9 +653,9 @@ const SRCF={tr:q=>!!q.tr,pan:q=>!!q.pan,sch:q=>q.src==="σχ"},srcPref=()=>{try{
 const srcRow=sf=>`<div style="color:var(--mute);font-size:13px;margin:4px 0 2px">Ερωτήσεις από:</div><div class="chips" style="margin:0 0 12px"><button class="chip${sf==="all"?" on":""}" data-sf="all">Όλες</button><button class="chip${sf==="tr"?" on":""}" data-sf="tr">🏦 Τράπεζα Θεμάτων</button><button class="chip${sf==="pan"?" on":""}" data-sf="pan">🎓 Πανελλήνιες</button><button class="chip${sf==="sch"?" on":""}" data-sf="sch">📘 Σχολικό</button></div>`;
 const srcBind=(re)=>$.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{st.set("srcf:"+P.code,b.dataset.sf);re()});
 function kinMenu(){clearTimer();setBg("kin");const kin=LEVELS.find(l=>l.id==="kin"),pr=prog(),sf=srcPref();
-  $.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">${ICONS.kin}</span></div><h1>Κρούσεις</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`+
+  $.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><button class="ex" id="fxm">📐 Τύποι</button><span class="xp">${ICONS.kin}</span></div><h1>Κρούσεις</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`+
   KSUB.map((c,i)=>{const r=pr[c.k==="all"?"kin":"kin:"+c.k],ar=c.k==="all"?kin.qs:kin.qs.filter(q=>q.sub===c.k),n=sf==="all"?ar.length:ar.filter(SRCF[sf]).length,off=sf!=="all"&&!c.dr&&n<4;return `<button class="tile${off?" off":""}" ${off?"disabled":""} data-k="${c.k}" style="--g:linear-gradient(135deg,${c.g});--i:${i}"><span class="tw">${c.e}</span><span class="ts">${stars(r?r.stars:0)}</span><span class="tb"><b>${esc(c.n)}</b><small>${esc(c.d)} · ${c.dr?"4 σκηνές":off?"λίγες ερωτήσεις από αυτή την πηγή":n+" ερωτήσεις"}${r?" · Καλύτερο "+r.best+"/20":""}</small></span></button>`}).join("")+`</div>`;
-  $$("bk").onclick=home;srcBind(kinMenu);
+  $$("bk").onclick=home;$$("fxm").onclick=()=>formulaSheet("kin");srcBind(kinMenu);
   $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const c=KSUB.find(x=>x.k===b.dataset.k);enter(b,UG("kin"),()=>{
     if(c.dr)return drawGame();
     if(c.k==="all")return start(sf==="all"?kin:{...kin,srcf:sf},null);
@@ -662,9 +663,9 @@ function kinMenu(){clearTimer();setBg("kin");const kin=LEVELS.find(l=>l.id==="ki
 }
 const DSUB=[{k:"gat",n:"ΓΑΤ",d:"Ελατήριο, x, u, α, ενέργεια, χάσιμο επαφής",e:"📈",g:"#0c4a6e,#38BDF8",nn:2},{k:"fth",n:"Φθίνουσες ταλαντώσεις",d:"Απόσβεση, εκθετική μείωση του πλάτους",e:"📉",g:"#365314,#A3E635",nn:2},{k:"exan",n:"Εξαναγκασμένες ταλαντώσεις",d:"Διεγέρτης, συντονισμός",e:"🔔",g:"#581c87,#C084FC",nn:2},{k:"all",n:"Συνδυαστικές",d:"Όλα μαζί",e:"🎯",g:"#ff6b6b,#FF9A4D"}];
 function dynMenu(){clearTimer();setBg("dyn1");const dyn=LEVELS.find(l=>l.id==="dyn1"),pr=prog(),sf=srcPref();
-  $.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">${ICONS.dyn1}</span></div><h1>Ταλαντώσεις</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`+
+  $.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><button class="ex" id="fxm">📐 Τύποι</button><span class="xp">${ICONS.dyn1}</span></div><h1>Ταλαντώσεις</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`+
   DSUB.map((c,i)=>{const r=pr[c.k==="all"?"dyn1":"dyn1:"+c.k],ar=c.k==="all"?dyn.qs:dyn.qs.filter(q=>q.sub===c.k),n=sf==="all"?ar.length:ar.filter(SRCF[sf]).length,lk=!subOpen("dyn1",c.k),off=!lk&&sf!=="all"&&n<4;return `<button class="tile${lk?" lkd":off?" off":""}" ${off||lk?"disabled":""} data-k="${c.k}" style="--g:linear-gradient(135deg,${c.g});--i:${i}"><span class="tw">${c.e}</span><span class="ts">${lk?"🔒":stars(r?r.stars:0)}</span><span class="tb"><b>${esc(c.n)}</b><small>${lk?"Σύντομα":esc(c.d)+" · "+(off?"λίγες ερωτήσεις από αυτή την πηγή":n+" ερωτήσεις")}${r?" · Καλύτερο "+r.best+"/20":""}</small></span></button>`}).join("")+`</div>`;
-  $$("bk").onclick=home;srcBind(dynMenu);
+  $$("bk").onclick=home;$$("fxm").onclick=()=>formulaSheet("dyn1");srcBind(dynMenu);
   $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const c=DSUB.find(x=>x.k===b.dataset.k);enter(b,UG("dyn1"),()=>{
     if(c.k==="all")return start(sf==="all"?dyn:{...dyn,srcf:sf},null);
     start({...dyn,srcf:sf,title:"Ταλαντώσεις · "+c.n,qs:dyn.qs.filter(q=>q.sub===c.k),pk:"dyn1:"+c.k,sub:c.k,numId:"dyn_"+c.k,nn:c.nn},null)})});
@@ -686,11 +687,11 @@ const SUBX={
   {k:"auto",n:"Αυτεπαγωγή",d:"Πηνίο, ΗΕΔ από αυτεπαγωγή",e:"🪢",g:"#365314,#A3E635"},SUBALL]}};
 const SUBA={kin:KSUB,dyn1:DSUB,dyn2:SUBX.dyn2.s,en:SUBX.en.s,hm:SUBX.hm.s},SUBT={kin:"Κρούσεων",dyn1:"Ταλαντώσεων",dyn2:"Στερεού",en:"Κυμάτων",hm:"Ηλεκτρομαγνητισμού"},SUBN={kin:"Κρούσεις",dyn1:"Ταλαντώσεις",dyn2:"Στερεό",en:"Κύματα",hm:"Ηλεκτρομαγνητισμός"};
 function subMenuX(id){clearTimer();setBg(id);const X=SUBX[id],lv=LEVELS.find(l=>l.id===id),pr=prog(),sf=srcPref();
- let h=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">${ICONS[id]}</span></div><h1>${esc(X.t)}</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`;
+ let h=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><button class="ex" id="fxm">📐 Τύποι</button><span class="xp">${ICONS[id]}</span></div><h1>${esc(X.t)}</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}<div class="tgrid">`;
  X.s.forEach((c,i)=>{if(c.grp)h+=`<div style="grid-column:1/-1;margin:12px 2px 0;font-weight:800;color:var(--glow);letter-spacing:.3px">${esc(c.grp)}</div>`;
   const r=pr[c.k==="all"?id:id+":"+c.k],ar=c.k==="all"?lv.qs:lv.qs.filter(q=>q.sub===c.k),n=sf==="all"?ar.length:ar.filter(SRCF[sf]).length,lk=!subOpen(id,c.k),emp=!ar.length,off=!lk&&!emp&&sf!=="all"&&n<4;
   h+=`<button class="tile${lk||emp?" lkd":off?" off":""}" ${off||lk||emp?"disabled":""} data-k="${c.k}" style="--g:linear-gradient(135deg,${c.g});--i:${i}"><span class="tw">${c.e}</span><span class="ts">${lk?"🔒":emp?"🔜":stars(r?r.stars:0)}</span><span class="tb"><b>${esc(c.n)}</b><small>${lk?"Σύντομα":emp?"Έρχονται ερωτήσεις":esc(c.d)+" · "+(off?"λίγες ερωτήσεις από αυτή την πηγή":n+" ερωτήσεις")}${r?" · Καλύτερο "+r.best+"/20":""}</small></span></button>`});
- $.innerHTML=h+`</div>`;$$("bk").onclick=home;srcBind(()=>subMenuX(id));
+ $.innerHTML=h+`</div>`;$$("bk").onclick=home;$$("fxm").onclick=()=>formulaSheet(id);srcBind(()=>subMenuX(id));
  $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const c=X.s.find(x=>x.k===b.dataset.k);enter(b,UG(id),()=>{
   if(c.k==="all")return start(sf==="all"?lv:{...lv,srcf:sf},null);
   start({...lv,srcf:sf,title:X.t+" · "+c.n,qs:lv.qs.filter(q=>q.sub===c.k),pk:id+":"+c.k,sub:c.k,numId:id+"_"+c.k},null)})});}
@@ -845,8 +846,8 @@ function rateAppOpen(){if($$("rvw"))return;const o=document.createElement("div")
    try{if(RESULTS_URL)report({type:"suggestion",id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),name:P.name,code:P.code,unit:"",qid:"",q:"",tr:"",right:"",comment:("⭐ "+n+"/5 · "+(pb?"✅ ΜΠΟΡΕΙ ΝΑ ΧΡΗΣΙΜΟΠΟΙΗΘΕΙ ΑΝΩΝΥΜΑ · ":"")+(c||"(χωρίς σχόλιο)")).slice(0,1000),v:APPV})}catch(e){}draw()}};
  document.body.appendChild(o);draw()}
 function rateAppMaybe(){try{if(!P||!$$("hero")||document.querySelector(".hcf")||window.__rsh)return;const r=RG();if(r.n<5)return;if(Date.now()-r.last<(r.done?28:21)*864e5)return;window.__rsh=1;rateAppOpen()}catch(e){}}
-function moreSheet(){const body=()=>{return `<div class="mnl"><button class="btn ghost" id="sn">${sndOn()?"🔊 Ήχοι: ανοιχτοί":"🔇 Ήχοι: κλειστοί"}</button><button class="btn ghost" id="shr">📤 Μοίρασε την εφαρμογή</button><button class="btn ghost" id="rtg">⭐ Αξιολόγησε την εφαρμογή</button><button class="btn ghost" id="sgx">💬 Πρόταση ή πρόβλημα</button></div>`};
- const bind=(d,re)=>{const c=f=>()=>{const o=$$("pov");if(o)o.remove();f()};$$("sn").onclick=()=>{st.set("snd",!sndOn());re()};$$("shr").onclick=()=>shareApp();$$("rtg").onclick=c(()=>rateAppOpen(true));$$("sgx").onclick=c(suggest)};
+function moreSheet(){const body=()=>{return `<div class="mnl"><button class="btn ghost" id="fxa">📐 Τυπολόγιο (όλα τα κεφάλαια)</button><button class="btn ghost" id="sn">${sndOn()?"🔊 Ήχοι: ανοιχτοί":"🔇 Ήχοι: κλειστοί"}</button><button class="btn ghost" id="shr">📤 Μοίρασε την εφαρμογή</button><button class="btn ghost" id="rtg">⭐ Αξιολόγησε την εφαρμογή</button><button class="btn ghost" id="sgx">💬 Πρόταση ή πρόβλημα</button></div>`};
+ const bind=(d,re)=>{const c=f=>()=>{const o=$$("pov");if(o)o.remove();f()};$$("fxa").onclick=c(()=>formulaSheet("all"));$$("sn").onclick=()=>{st.set("snd",!sndOn());re()};$$("shr").onclick=()=>shareApp();$$("rtg").onclick=c(()=>rateAppOpen(true));$$("sgx").onclick=c(suggest)};
  sheet("Μενού",body,bind,()=>{})}
 const MTIPS=["Σε κάθε κρούση διατηρείται η ορμή του συστήματος. Η κινητική ενέργεια διατηρείται μόνο στην ελαστική.","Η ορμή είναι διάνυσμα: στις πλάγιες κρούσεις γράψε χωριστά p_x και p_y.","Ίσες μάζες σε κεντρική ελαστική κρούση με ακίνητη: ανταλλάσσουν ταχύτητες.","Στην πλαστική κρούση τα σώματα κινούνται μετά μαζί με κοινή ταχύτητα V.","Στη ΓΑΤ: στη θέση ισορροπίας u μέγιστη και α = 0· στις ακραίες θέσεις u = 0 και α μέγιστη.","Η περίοδος της ΓΑΤ δεν εξαρτάται από το πλάτος: T = 2π·√(m/D).","Χάσιμο επαφής: γράψε N − m·g = m·α και βάλε N = 0. Γίνεται πρώτα στην ανώτερη θέση.","Επιτάχυνση: γράφουμε α, με μονάδα m/s²."];
 const TXS={"\\cdot":"·","\\approx":"≈","\\Delta":"Δ","\\alpha":"α","\\beta":"β","\\theta":"θ","\\omega":"ω","\\mu":"μ","\\times":"×","\\to":"→","\\neq":"≠","\\pm":"±","\\le":"≤","\\ge":"≥","\\sqrt":"√"};
@@ -2641,9 +2642,15 @@ function quiz(){
 
 /* ---- Τυπολόγιο μέσα στο τεστ ---- */
 const FORM={kin:[["Ορμή",["p = m·u (διάνυσμα, kg·m/s)","Σε κάθε κρούση: p_{ολ,πριν} = p_{ολ,μετά}"]],["Κεντρική ελαστική (m₂ ακίνητη)",["u₁′ = (m₁ − m₂)·u₁ / (m₁ + m₂)","u₂′ = 2m₁·u₁ / (m₁ + m₂)","Ίσες μάζες: ανταλλάσσουν ταχύτητες"]],["Πλαστική",["m₁u₁ + m₂u₂ = (m₁ + m₂)·V","Q = K_{αρχ} − K_{τελ}"]],["Πλάγια",["p_{x} και p_{y} διατηρούνται χωριστά","p = √(p_{x}² + p_{y}²)"]]],
- dyn1:[["Ελατήριο",["F = k·Δl","U = ½·k·x²","Κρούση με ελατήριο: μέγιστη συσπείρωση όταν u₁ = u₂"]],["ΓΑΤ",["x = A·ημ(ωt + φ₀)","u = ω·A·συν(ωt + φ₀), u_{max} = ω·A","α = −ω²·x, α_{max} = ω²·A","ΣF = −D·x, D = m·ω²","T = 2π·√(m/D)","E = ½·D·A² = K + U"]],["Χάσιμο επαφής",["Σώμα πάνω σε δίσκο: N − m·g = m·α","Η επαφή χάνεται όταν N = 0, πρώτα στην ανώτερη θέση","Δεν χάνεται ποτέ αν A ≤ g/ω²"]]]};
-function formulaSheet(id){const ids=id==="kin"?["kin"]:id==="dyn1"?["dyn1"]:["kin","dyn1"],T={kin:"Κρούσεις",dyn1:"Ταλαντώσεις"};
- sheet("📐 Τυπολόγιο",()=>ids.map(k=>(ids.length>1?`<h3 class="ph">${T[k]}</h3>`:"")+FORM[k].map(g=>`<div class="card" style="margin:8px 0"><b>${g[0]}</b>${g[1].map(x=>`<div style="margin-top:6px;font-size:16px">${fm(x)}</div>`).join("")}</div>`).join("")).join("")+`<p style="color:var(--mute);font-size:13px">Στις ασκήσεις γράφουμε πάντα τις μονάδες (m, s, m/s, m/s²).</p>`,()=>{},null)}
+ dyn1:[["Ελατήριο",["F = k·Δl","U = ½·k·x²","Κρούση με ελατήριο: μέγιστη συσπείρωση όταν u₁ = u₂"]],["ΓΑΤ",["x = A·ημ(ωt + φ₀)","u = ω·A·συν(ωt + φ₀), u_{max} = ω·A","α = −ω²·x, α_{max} = ω²·A","ΣF = −D·x, D = m·ω²","T = 2π·√(m/D)","E = ½·D·A² = K + U"]],["Χάσιμο επαφής",["Σώμα πάνω σε δίσκο: N − m·g = m·α","Η επαφή χάνεται όταν N = 0, πρώτα στην ανώτερη θέση","Δεν χάνεται ποτέ αν A ≤ g/ω²"]],["Φθίνουσα ταλάντωση",["F = −b·u (δύναμη απόσβεσης)","A = A₀·e^{−Λt}"]]],
+ dyn2:[["Κίνηση και δύναμη",["ΣF = m·α = dp/dt","T_{ολ} = μ·N","K = ½·m·u²","p = m·u"]],["Περιστροφή",["ω = dθ/dt = 2π/T = 2πf","u_{cm} = ω·R","α_{cm} = α_{γων}·R","α_{κ} = u²/r","τ = F·ℓ = F·d","L = m·u·r","Στ_{εξ} = dL/dt"]]],
+ en:[["Αρμονικό κύμα",["y = A·ημ2π(t/T − x/λ) (προς +x)","y = A·ημ2π(t/T + x/λ) (προς −x)","u = λ·f = λ/T"]],["Στάσιμο κύμα",["y = 2A·συν(2πx/λ)·ημ(2πt/T)","Δύο διαδοχικοί δεσμοί (ή κοιλίες) απέχουν λ/2"]],["Ηλεκτρομαγνητικά κύματα",["c = λ·f","E/B = c","E = E_{max}·ημ2π(t/T − x/λ)","B = B_{max}·ημ2π(t/T − x/λ)"]]],
+ hm:[["Δυνάμεις σε μαγνητικό πεδίο",["F = B·|q|·u·ημθ","F = B·I·ℓ·ημφ","F = (μ₀/2π)·I₁·I₂·ℓ/d (δύο ευθύγραμμοι αγωγοί σε απόσταση d)"]],["Πηγές μαγνητικού πεδίου",["ΔB = (μ₀/4π)·I·Δℓ·ημθ/r² (Biot–Savart)","Ευθύγραμμος αγωγός: B = (μ₀/4π)·2I/r","Κέντρο κυκλικού αγωγού: B = (μ₀/4π)·2π·I/r","Σωληνοειδές: B = μ₀·I·n, n = N/ℓ","Νόμος Ampère: ΣB·Δℓ·συνθ = μ₀·I_{εγκ}"]],["Ηλεκτρομαγνητική επαγωγή",["Φ_{B} = B·A·συνθ","E_{επ} = B·u·ℓ (αγωγός που κινείται)","E_{επ} = −N·dΦ_{B}/dt","E_{αυτ} = −L·di/dt","L = μ·μ₀·N²·A/ℓ","U = ½·L·I²"]],["Εναλλασσόμενο ρεύμα",["v = V·ημωt, V = N·B·ω·A","i = I·ημ(ωt), i = v/R","I_{εν} = I/√2, V_{εν} = V/√2","p = v·i, P = W/T"]],["Ηλεκτρικό κύκλωμα",["E = F/q, I = dq/dt, V = W/q","I = V/R, I = E/R_{ολ} (E: ΗΕΔ)","Σε σειρά: R_{ολ} = R₁ + R₂ + R₃","Παράλληλα: 1/R_{ολ} = 1/R₁ + 1/R₂ + 1/R₃","R = ρ·ℓ/A"]]],
+ kv:[["Φωτόνιο",["E = h·f = p·c","p = h/λ","c = λ·f","h·c = 1242 eV·nm ≈ 1200 eV·nm"]],["Φωτοηλεκτρικό φαινόμενο",["K = h·f − Φ","K_{max} = e·V_{αποκοπής}"]],["Φαινόμενο Compton",["λ′ − λ = (h/(m_{e}·c))·(1 − συνφ)"]],["Θερμική ακτινοβολία",["λ_{max}·T = σταθερό"]],["Αβεβαιότητα και κυματοσυνάρτηση",["Δp_{x}·Δx ≥ h/2π","ΔE·Δt ≥ h/2π","Σ|Ψ|²·dV = 1"]]],
+ sc:[["Σταθερές",["m_{p} = m_{n} = 1,67·10⁻²⁷ kg, m_{e} = 9,11·10⁻³¹ kg","e = 1,6·10⁻¹⁹ C, 1 eV = 1,6·10⁻¹⁹ J","c = 3·10⁸ m/s, g = 9,8 m/s²","k = 1/4πε₀ = 9·10⁹ N·m²/C²","μ₀ = 4π·10⁻⁷ T·m/A","h = 6,63·10⁻³⁴ J·s = 4,14·10⁻¹⁵ eV·s"]]]};
+const FT={kin:"Κρούσεις",dyn1:"Ταλαντώσεις",dyn2:"Στερεό σώμα",en:"Κύματα",hm:"Μαγνητικό πεδίο, Επαγωγή, Ρεύμα",kv:"Κβαντική Φυσική"};
+function formulaSheet(id){const one=id!=="all"&&!!FORM[id]&&id!=="sc",ids=one?[id]:Object.keys(FT),gr=k=>FORM[k].map(g=>`<div class="card" style="margin:8px 0"><b>${g[0]}</b>${g[1].map(x=>`<div style="margin-top:6px;font-size:16px">${fm(x)}</div>`).join("")}</div>`).join("");
+ sheet("📐 Τυπολόγιο",()=>ids.map(k=>one?gr(k):`<details class="fxd"><summary>${FT[k]}</summary>${gr(k)}</details>`).join("")+`<details class="fxd"><summary>Σταθερές</summary>${gr("sc")}</details><p style="color:var(--mute);font-size:13px">Στις ασκήσεις γράφουμε πάντα τις μονάδες (m, s, m/s, m/s²).</p>`,()=>{},null)}
 function feedback(q){$.innerHTML=`<h1>Σχόλιο για την ερώτηση</h1><p>${esc(q.q)}</p><textarea id="cm" rows="5" placeholder="Γιατί διαφωνείς; Ποια απάντηση νομίζεις ότι είναι σωστή;"></textarea><button class="btn primary" id="sd">Στείλε</button><button class="btn ghost" id="bk">Πίσω</button>`;
   $$("bk").onclick=quiz;
   $$("sd").onclick=async()=>{const c=$$("cm").value.trim();if(!c)return;
