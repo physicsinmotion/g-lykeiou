@@ -446,6 +446,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,.tile,.mb,.wcard
 .tcd{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;box-shadow:0 18px 44px -8px rgba(0,0,0,.75);animation:tin .3s ease-out}@keyframes tin{from{opacity:0;transform:translateY(8px)}}#tour.obt{pointer-events:none}#tour.obt .tbl,#tour.obt .tcd{pointer-events:auto}.mxn{display:block;margin:2px 0 12px}
 .tcd>b{font-size:18px;display:block;margin-bottom:6px}.tcd p{margin:0 0 10px;font-size:14.5px;line-height:1.5}.tcd small{color:var(--mute);display:block;margin-top:6px}.tdt{display:flex;gap:5px;justify-content:center;margin-bottom:10px}.tdt i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}.tdt i.on{background:#FF9A4D;width:18px;border-radius:5px}
 .tro{display:flex;align-items:center;justify-content:space-between;gap:8px}.tro>span{display:flex;gap:8px;align-items:center}.tro .btn{width:auto;padding:10px 18px;margin:0}.tro .ex{margin:0}
+.endact{margin-top:14px}.endact .btn{text-align:center}
 .wov{position:fixed;inset:0;z-index:60;background:rgba(5,10,20,.72);display:flex;align-items:center;justify-content:center;padding:16px}
 .wc{position:relative;width:100%;max-width:440px;max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 18px 18px;box-shadow:0 20px 50px -10px rgba(0,0,0,.7)}
 .wc h2{margin:0 30px 10px 0;font-size:21px}.wc p{margin:0 0 11px;line-height:1.45;font-size:15px}.wc b{color:var(--glow)}
@@ -589,7 +590,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v38",APPN=45;
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v39",APPN=45;
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -2698,15 +2699,15 @@ function finish(){
   if(S.wk===undefined){S.wk=null;const LT=SUBA[lv.id]||null;if(LT&&!S.quest&&lv.id!=="daily"){const cnt={};S.wrong.forEach(w=>{const k=w.q&&w.q.sub;if(k&&k!=="comb"&&k!=="all")cnt[k]=(cnt[k]||0)+1});const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];if(top&&cnt[top]>=2){const c=LT.find(x=>x.k===top);if(c&&!c.dr)S.wk={k:top,n:c.n,c:cnt[top],lv:lv.id,nn:c.nn}}}}
   const ni=LEVELS.findIndex(l=>unitOpen(l.id)&&(!prog()[l.id]||prog()[l.id].stars<3)),nl=ni>=0?LEVELS[ni]:null,nxBtn=nl&&nl.id!==lv.id?`<button class="btn primary" id="nx">▶ Έτοιμος για το επόμενο; ${esc(nl.title)}</button>`:"";
   const qrew=S.quest?(S.qrew||(S.qrew=questReward(s))):"";S.rep=S.rep??report({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),name:P.name,code:P.code,unit:lv.id,sub:lv.sub||undefined,mode:S.quest?"quest":lv.id==="daily"?"daily":lv.id==="mix"?"mix":S.quick?"quick":S.retry?"mistakes":"round",stage:S.quest?S.quest.i+1:0,g,ok:S.ok,n,xp:S.xp,stars:s,failed:!!S.failed,wrong:S.wrong.map(w=>w.q&&!w.q.num?hq(w.q):"num").slice(0,20),v:APPV});S.dm=S.dm??((S.qs.length>=5&&S.i>=4)?dailyDone():"");$.innerHTML=`<h1>${s===3?"Τέλειο":"Τελείωσες"}, ${esc(voc(P.name))}!</h1><div class="big">${g}<small style="font-size:22px;color:var(--mute)"> /20</small></div>
-   <p>${stars(s)} · ${S.ok} σωστές από ${n}</p>${xpCard()}${S.cmp?`<p class="good">${S.cmp}</p>`:""}${S.dm?`<p class="good" style="font-size:14px">${S.dm.split("<br>")[1]||""}</p>`:""}${S.rep?`<p style="color:var(--mute);font-size:14px">${S.rep}</p>`:""}${(setTimeout(rateTestBind,30),rateTestHtml())}${qrew}
-   ${(S.lv.id==="first"&&!st.get("ob2:"+P.code,0))?'<button class="btn primary" id="obg">🚀 Μια βόλτα στην εφαρμογή (1 λεπτό)</button>':""}${nxBtn}${S.wk?`<div class="card" style="margin:10px 0">🔎 Τα περισσότερα λάθη σου ήταν στην καρτέλα <b>${esc(S.wk.n)}</b> (${S.wk.c}). Άξιζε να τη δουλέψεις ξανά.<button class="btn" id="wk" style="margin-top:8px">Πήγαινε στην καρτέλα «${esc(S.wk.n)}»</button></div>`:""}
-   ${S.wrong.length?`<button class="btn" id="rv">Δες τα λάθη μου (${S.wrong.length})</button><button class="btn" id="ag">Ξαναπαίξε μόνο τα λάθη</button>`:""}
-   <button class="btn ghost" id="rd">Παίξε ξανά ${lv.pk?"την καρτέλα":"την ενότητα"}</button>${lv.pk?`<button class="btn ghost" id="km">Άλλη καρτέλα ${SUBT[lv.id]||"ενότητας"}</button>`:""}<button class="btn ghost" id="hm">Αρχική</button>`;
+   <p>${stars(s)} · ${S.ok} σωστές από ${n}</p>${xpCard()}${S.dm?`<p class="good" style="font-size:14px">${S.dm.split("<br>")[1]||""}</p>`:""}${S.rep&&!navigator.onLine?`<p style="color:var(--mute);font-size:14px">${S.rep}</p>`:""}${(setTimeout(rateTestBind,30),rateTestHtml())}${qrew}
+   <div class="endact">${(S.lv.id==="first"&&!st.get("ob2:"+P.code,0))?'<button class="btn primary" id="obg">🚀 Μια βόλτα στην εφαρμογή (1 λεπτό)</button>':(nxBtn||(S.wrong.length?`<button class="btn primary" id="ag">Παίξε τα λάθη (${S.wrong.length})</button>`:`<button class="btn primary" id="rd">↻ Ξανά</button>`))}
+   ${S.wrong.length?`<button class="btn" id="rv">Δες τα λάθη</button>`:""}
+   <button class="btn ghost" id="hm">Αρχική</button></div>`;
   if($$("wk"))$$("wk").onclick=()=>{const w=S.wk,L=LEVELS.find(l=>l.id===w.lv);start({...L,title:(SUBN[w.lv]||"")+" · "+w.n,qs:L.qs.filter(q=>q.sub===w.k),pk:w.lv+":"+w.k,sub:w.k,numId:(w.lv==="kin"?"kin_":w.lv==="dyn1"?"dyn_":w.lv+"_")+w.k,nn:w.nn},null)};
   if($$("nx"))$$("nx").onclick=()=>start(nl,null);
   if($$("rv"))$$("rv").onclick=()=>review(S.wrong,finish);
   if($$("ag"))$$("ag").onclick=()=>start(lv,S.wrong.map(w=>w.q));if($$("obg"))$$("obg").onclick=home;
-  if($$("bw"))$$("bw").onclick=()=>world(S.quest.w);$$("rd").onclick=()=>start(lv,null);if($$("km"))$$("km").onclick=SUBM[lv.id]||kinMenu;$$("hm").onclick=home;
+  if($$("bw"))$$("bw").onclick=()=>world(S.quest.w);if($$("rd"))$$("rd").onclick=()=>start(lv,null);if($$("km"))$$("km").onclick=SUBM[lv.id]||kinMenu;$$("hm").onclick=home;
 }
 
 function review(items,back){
