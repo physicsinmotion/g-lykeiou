@@ -1016,3 +1016,5 @@ window.LEVELS=[
     [/./,"ΓΑΤ: ΣF = −D·x, D = m·ω², T = 2π·√(m/D), E = ½D·A² = K + U."]]};
   window.TIPFOR=(id,q)=>{const a=T[id];if(!a)return null;const t=q.q+" "+(q.o||[]).join(" ");for(const [re,h] of a)if(re.test(t))return h;return null};
 })();
+// Αφαίρεση διπλής ερώτησης (μένει αυτή με την πηγή)
+(function(){const T="Ο κανόνας του Lenz είναι συνέπεια της αρχής διατήρησης της ενέργειας.";LEVELS.forEach(l=>{const f=(l.qs||[]).filter(q=>q.q===T);if(f.length<2)return;const keep=f.find(q=>q.pan||q.ex)||f[0];for(let i=l.qs.length-1;i>=0;i--)if(l.qs[i].q===T&&l.qs[i]!==keep)l.qs.splice(i,1)})})();
