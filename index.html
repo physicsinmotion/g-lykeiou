@@ -591,7 +591,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v54",APPN=45;
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v55",APPN=45;
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -2608,9 +2608,11 @@ async function friendPing(){try{if(!P||!navigator.onLine||!frOk())return;const k
 // Προσαρμοστική δυσκολία: μετά από σερί σωστών (3+) η επόμενη ερώτηση ανεβαίνει επίπεδο (ομάδα Β), μετά από λάθος κατεβαίνει
 function adaptNext0(){try{adaptNext()}catch(e){}}
 function adaptNext(){const A=S&&S.ad;if(!A||S.quest||S.chal)return;const n=S.i+1;if(n>=S.qs.length)return;const cur=S.qs[n];if(!cur||cur.num)return;
-  const d0=+cur.diff||2;let t=d0;if(S.missed)t=Math.max(1,d0-1);else if(S.streak>=3)t=Math.min(3,d0+1);if(t===d0)return;
+  /* Ξεκινά από εύκολες: 2 σωστές στη σειρά ανεβάζουν επίπεδο, ένα λάθος το κατεβάζει */
+  A.lvl=A.lvl||1;if(S.missed){A.lvl=Math.max(1,A.lvl-1);A.run=0}else{A.run=(A.run||0)+1;if(A.run>=2){A.lvl=Math.min(3,A.lvl+1);A.run=0}}
+  const d0=+cur.diff||2,t=A.lvl,prev=+S.qs[S.i].diff||2;if(t===d0){cur.up=t>prev;return}
   const sub=S.lv&&S.lv.sub,i=A.pool.findIndex(q=>(+q.diff||2)===t&&(!sub||q.sub===sub)&&!A.used.has(hq(q)));if(i<0)return;
-  const q=A.pool.splice(i,1)[0];A.used.add(hq(q));S.qs[n]={...wrapQ(S.lv,q),up:t>d0}}
+  const q=A.pool.splice(i,1)[0];A.used.add(hq(q));S.qs[n]={...wrapQ(S.lv,q),up:t>prev}}
 // Επιλογή ερωτήσεων με έμφαση στις εύκολες: περίπου 4 εύκολες (ομάδα Α), 4 μεσαίες, 2 δύσκολες (ομάδα Β)
 function qpick(pool,n){const P=pool.filter(q=>!q.num),by=d=>shuffle(P.filter(q=>(+q.diff||2)===d)),b={1:by(1),2:by(2),3:by(3)},q4=Math.round(n*.4),q3=Math.round(n*.2),w={1:q4,2:n-q4-q3,3:q3},o=[];[1,2,3].forEach(d=>{o.push(...b[d].splice(0,w[d]))});
   [2,1,3].forEach(d=>{while(o.length<n&&b[d].length)o.push(b[d].shift())});return shuffle(o).slice(0,n)}
@@ -2625,6 +2627,7 @@ function start(lv,subset,o){
   S={lv,qs,i:0,ok:0,streak:0,xp:0,wrong:[],state:null,dis:new Set(),missed:false,retry:!!subset};
   if(!subset&&N<10){S.quick=1;S.retry=true}
   try{if(!subset&&LEVELS.some(l=>l.id===lv.id)){const used=new Set(qs.map(q=>hq(q.orig)));const ix=[];qs.forEach((q,i)=>{if(!q.num)ix.push(i)});const so=ix.map(i=>qs[i]).sort((a,b)=>(+a.diff||2)-(+b.diff||2));ix.forEach((i,j)=>{qs[i]=so[j]});Object.defineProperty(S,"ad",{value:{pool:shuffle(lv.qs.filter(q=>!q.num&&!used.has(hq(q)))),used},writable:true,enumerable:false})}}catch(e){S.ad=null}
+  S.qs.sort((a,b)=>(a.num?9:+a.diff||2)-(b.num?9:+b.diff||2));/* πάντα πρώτα οι εύκολες */
   quiz();
 }
 
@@ -2784,7 +2787,7 @@ const coSpare=()=>{const used=new Set(S.qs.map(x=>x.orig));return((S.lv&&S.lv.qs
 const coPwBtn=(id,q,done)=>{const p=PW[id],t=PWM[id];if(!p||done)return"";if(S.tipq===S.i)return`<div class="why">💡 ${fm(q.tip||S.lv.tip||"")}</div>`;const on=S.sh===S.i?"Απάντα άφοβα: ένα λάθος δεν μετράει.":S.dbl===S.i?"Αυτή η ερώτηση μετράει διπλά.":S.ss===S.i?"Το σερί σου είναι προστατευμένο σε αυτή την ερώτηση.":"";if(on)return`<div class="why">${p.e} ${on}</div>`;const left=p.m-((S.pw||{})[id]||0),few=(q.tf||q.opts.length<3)&&!q.num;if(left<1||S.missed||(t==="lever"&&(few||q.num||S.hid.size))||(t==="second"&&few)||(t==="hint"&&!(q.tip||S.lv.tip))||(t==="streak"&&S.streak<2)||(t==="swap"&&!coSpare().length))return"";return`<button class="ex hintb" id="hn">${coImg(id,"hni")} ${p.e} ${p.n} <small>(${p.d} · ${left===1?"1 φορά":left+" φορές"})</small></button>`};
 const coPwUse=(id,q)=>{const t=PWM[id];S.pw=S.pw||{};S.pw[id]=(S.pw[id]||0)+1;if(t==="lever"){const w=q.opts.map((_,k)=>k).filter(k=>k!==q.ans&&!S.dis.has(k));shuffle(w).slice(0,2).forEach(k=>S.hid.add(k))}else if(t==="hint")S.tipq=S.i;else if(t==="second")S.sh=S.i;else if(t==="double")S.dbl=S.i;else if(t==="streak")S.ss=S.i;else{const n=shuffle(coSpare())[0],ord=n.tf?n.o.map((_,i)=>i):shuffle(n.o.map((_,i)=>i));S.qs[S.i]={...n,tip:n.tip||(window.TIPFOR&&TIPFOR(S.lv.id,n))||undefined,opts:ord.map(i=>n.o[i]),ans:ord.indexOf(n.a),orig:n};S.dis=new Set();S.hid=new Set();S.lcI=S.sndI=-1}try{buzz(20);sfx.streak()}catch(e){}quiz()};
 function quiz(){
-  applyFs();clearTimer();if(S.tl&&S.tqi!==S.i){S.tqi=S.i;S.left=S.tl}
+  applyFs();clearTimer();if(S.chal&&S.qs[S.i])S.tl=CHAL_TS[S.qs[S.i].diff]||60;if(S.tl&&S.tqi!==S.i){S.tqi=S.i;S.left=S.tl}
   saveS();
   const q=S.qs[S.i],n=S.qs.length,pos=S.ok/n*100,right=S.state==="right",wr=S.state==="wrong",tm=S.state==="time",dead=S.hearts!=null&&S.hearts<=0;setBg(S.lv.id);
   const CO=S.quest||S.chal?"":carCo();if(!S.hid)S.hid=new Set();if(S.lcI!==S.i&&!right&&!wr&&!tm){S.lcI=S.i;lcur(q)}
@@ -2887,7 +2890,7 @@ function review(items,back){
 }
 
 /* ---- Challenge μήνα: ίδιες 10 ερωτήσεις για όλους, κατάταξη με ψευδώνυμα, νέο σετ κάθε μήνα ---- */
-const CHAL_TRIES=5,CHAL_T=30,CHAL_Q={kin:6,dyn1:4}/* Γ΄: κεφάλαια ανοιχτά στην τάξη. Πρόσθεσε dyn2/en/hm/kv όταν μπουν τα επόμενα κεφάλαια */;
+const CHAL_TRIES=5,CHAL_T=40,CHAL_TS={1:40,2:60,3:90},CHAL_Q={kin:6,dyn1:4}/* Γ΄: κεφάλαια ανοιχτά στην τάξη. Πρόσθεσε dyn2/en/hm/kv όταν μπουν τα επόμενα κεφάλαια */;
 const MONTHS_GR=["Ιανουάριος","Φεβρουάριος","Μάρτιος","Απρίλιος","Μάιος","Ιούνιος","Ιούλιος","Αύγουστος","Σεπτέμβριος","Οκτώβριος","Νοέμβριος","Δεκέμβριος"];
 const chM=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
 const chPrev=()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return chM(d)};
@@ -2895,10 +2898,14 @@ const chName=m=>MONTHS_GR[+m.slice(5)-1]+" "+m.slice(0,4);
 const chH=s=>{let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;x^=x>>>16;x=Math.imul(x,0x45d9f3b);x^=x>>>16;x=Math.imul(x,0x45d9f3b);x^=x>>>16;return x>>>0};
 const chMed=i=>["🥇","🥈","🥉"][i]||(i+1)+".";
 const chFmt=s=>Math.floor(s/60)+"′"+String(s%60).padStart(2,"0")+"″";
-function chQs(m,att){att=att||0;const out=[];LEVELS.forEach(l=>{const n=CHAL_Q[l.id]||0;if(!n)return;
-  let c=l.qs.filter(q=>q.diff>=2&&!q.tf&&!q.num);if(c.length<n)c=l.qs.filter(q=>!q.num);
-  const so=c.map(q=>({q:q,k:chH(m+"|"+hq(q))})).sort((a,b)=>a.k-b.k),L=so.length,o=(att*n)%Math.max(L,n);/* κάθε προσπάθεια παίρνει άλλο κομμάτι της ταξινομημένης λίστας: καμία επανάληψη ερωτήσεων μέσα στον μήνα */
-  for(let j=0;j<n&&j<L;j++)out.push({...so[(o+j)%L].q,tip:l.tip})});return out}
+/* Challenge: 4 εύκολες, 4 μέτριες, 2 δύσκολες, από τις εύκολες προς τις δύσκολες. Χρόνος ανάλογα με τη δυσκολία. */
+function chQs(m,att){att=att||0;const ls=LEVELS.filter(l=>CHAL_Q[l.id]),left={},slots=[],need=new Map();ls.forEach(l=>left[l.id]=CHAL_Q[l.id]);
+  while(ls.some(l=>left[l.id]>0))ls.forEach(l=>{if(left[l.id]>0){slots.push(l);left[l.id]--}});
+  slots.forEach((l,i)=>{const d=[1,1,1,1,2,2,2,2,3,3][i]||2,k=l.id+"|"+d;need.set(k,{l,d,n:(need.has(k)?need.get(k).n:0)+1})});
+  const out=[];need.forEach(({l,d,n})=>{let c=l.qs.filter(q=>(+q.diff||2)===d&&!q.tf&&!q.num);if(c.length<n)c=l.qs.filter(q=>!q.num&&!q.tf);
+    const so=c.map(q=>({q:q,k:chH(m+"|"+hq(q))})).sort((a,b)=>a.k-b.k),L=so.length,o=(att*n)%Math.max(L,n);/* κάθε προσπάθεια παίρνει άλλο κομμάτι της ταξινομημένης λίστας */
+    for(let j=0;j<n&&j<L;j++)out.push({...so[(o+j)%L].q,tip:l.tip})});
+  return out.sort((a,b)=>(+a.diff||2)-(+b.diff||2))}
 const cpt=()=>{S.pts=(S.pts||0)+100+Math.round(50*Math.max(S.left||0,0)/(S.tl||1))};
 const chRec=m=>st.get("chal:"+P.code+":"+m,{tries:0,best:null});
 const MONTHS_GEN=["Ιανουαρίου","Φεβρουαρίου","Μαρτίου","Απριλίου","Μαΐου","Ιουνίου","Ιουλίου","Αυγούστου","Σεπτεμβρίου","Οκτωβρίου","Νοεμβρίου","Δεκεμβρίου"];
@@ -3129,7 +3136,7 @@ function chBadges(){const b=st.get("chb:"+P.code,{}),ks=Object.keys(b).sort();re
 function chalScreen(){setBg("dyn1");const m=chM(),pp=pget(),r=chRec(m),left=CHAL_TRIES-r.tries,n=new Date(),days=Math.ceil((new Date(n.getFullYear(),n.getMonth()+1,1)-n)/864e5);
   if(!pp.nick)return chNick();
   $.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">🏆</span></div><h1>Challenge ${chName(m)}</h1>
-   <details class="how"><summary>ⓘ Πώς δουλεύει</summary><p>❓ 10 ερωτήσεις, ${CHAL_T}″ η καθεμία<br>🚪 Βγαίνεις από την εφαρμογή = λάθος<br>⚡ Σωστό: 100 πόντοι + έως 50 για ταχύτητα<br>🔁 ${CHAL_TRIES} προσπάθειες, μετράει η καλύτερη<br>📅 Νέο σετ σε ${days} ${days===1?"ημέρα":"ημέρες"}</p></details>
+   <details class="how"><summary>ⓘ Πώς δουλεύει</summary><p>❓ 10 ερωτήσεις, από εύκολες σε δύσκολες<br>⏱ 40″ οι εύκολες, 60″ οι μέτριες, 90″ οι δύσκολες<br>🚪 Βγαίνεις από την εφαρμογή = λάθος<br>⚡ Σωστό: 100 πόντοι + έως 50 για ταχύτητα<br>🔁 ${CHAL_TRIES} προσπάθειες, μετράει η καλύτερη<br>📅 Νέο σετ σε ${days} ${days===1?"ημέρα":"ημέρες"}</p></details>
    <div class="card">Το ψευδώνυμό σου: <b>${esc(pp.nick)}</b> <button class="ex" id="nk">Αλλαγή</button>${r.best?`<br><small>Καλύτερό σου: ${r.best.pts} πόντοι · ${r.best.ok}/10 · ${chFmt(r.best.secs)}</small>`:""}<div id="bgs" style="margin-top:6px">${chBadges()}</div></div>
    <button class="btn primary" id="cp" ${left<=0?"disabled":""}>${left>0?"▶ Παίξε ("+left+(left===1?" προσπάθεια":" προσπάθειες")+")":"Ολοκλήρωσες τις προσπάθειές σου"}</button>
    <h3>Κατάταξη μήνα</h3><div id="bd"><p style="color:var(--mute)">Φόρτωση…</p></div>`;
@@ -3145,7 +3152,7 @@ function chNick(){setBg("dyn1");const A=["Γρήγορο","Λαμπρό","Ατρ
 function chalStart(){const m=chM(),k="chal:"+P.code+":"+m,r=chRec(m);if(r.tries>=CHAL_TRIES)return chalScreen();
   r.tries++;st.set(k,r);const qs=chQs(m,r.tries-1);
   start({id:"chal",title:"Challenge "+chName(m),sc:"const",tip:"Διάβασε ξανά τη θεωρία της ενότητας.",qs:qs},qs);
-  S.chal={m:m,t0:Date.now()};S.pts=0;S.retry=false;S.tl=CHAL_T;S.left=CHAL_T;S.tqi=-1;quiz()}
+  S.chal={m:m,t0:Date.now()};S.qs.sort((a,b)=>(+a.diff||2)-(+b.diff||2));S.sndI=S.lcI=-1;S.pts=0;S.retry=false;S.tl=CHAL_T;S.left=CHAL_T;S.tqi=-1;quiz()}
 function chalFinish(){clearTimer();clearTimeout(S.fto);const c=S.chal,n=S.qs.length,k="chal:"+P.code+":"+c.m,r=chRec(c.m);
   if(S.csecs==null){S.csecs=Math.round((Date.now()-c.t0)/1000);const b=r.best;S.cbet=!b||S.pts>b.pts||(S.pts===b.pts&&S.csecs<b.secs);if(S.cbet){r.best={pts:S.pts,ok:S.ok,secs:S.csecs};st.set(k,r)}
     S.crep=report({type:"challenge",id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),name:P.name,code:P.code,nick:pget().nick||"",month:c.m,pts:S.pts,ok:S.ok,n:n,secs:S.csecs,v:APPV});sfx.done(S.ok/n>=.9?3:S.ok/n>=.7?2:S.ok/n>=.4?1:0)}
