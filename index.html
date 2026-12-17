@@ -591,7 +591,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v56",APPN=45;
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v57",APPN=45;
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -677,6 +677,7 @@ function dynMenu(){clearTimer();setBg("dyn1");const dyn=LEVELS.find(l=>l.id==="d
 }
 const SUBALL={k:"all",n:"Συνδυαστικές",d:"Όλα μαζί",e:"🎯",g:"#ff6b6b,#FF9A4D"};
 const SUBX={
+ kv:{t:"Κβαντομηχανική",s:[{k:"mel",n:"Μέλαν σώμα",d:"Θερμική ακτινοβολία, Wien, Planck",e:"🌡️",g:"#7c2d12,#F59E0B"},{k:"foto",n:"Φωτοηλεκτρικό",d:"Φωτόνια, έργο εξαγωγής, τάση αποκοπής",e:"💡",g:"#365314,#A3E635"},{k:"comp",n:"Compton",d:"Σκέδαση φωτονίου, ορμή φωτονίου",e:"🎱",g:"#0c4a6e,#38BDF8"},{k:"db",n:"Κύματα ύλης",d:"Μήκος κύματος de Broglie",e:"〰️",g:"#581c87,#C084FC"},{k:"abev",n:"Αβεβαιότητα και Ψ",d:"Heisenberg, κυματοσυνάρτηση",e:"🎲",g:"#9d174d,#F472B6"},SUBALL]},
  dyn2:{t:"Στερεό",s:[{k:"rop",n:"Ροπή δύναμης",d:"Ζεύγος δυνάμεων, ροπή, ισορροπία",e:"🔩",g:"#365314,#A3E635"},{k:"kinm",n:"Κινηματική",d:"Στροφική κίνηση, κύλιση",e:"🛞",g:"#0c4a6e,#38BDF8"},{k:"stro",n:"Στροφορμή",d:"Διατήρηση της στροφορμής",e:"🌀",g:"#581c87,#C084FC"},SUBALL]},
  en:{t:"Κύματα",s:[{k:"mech",n:"Μηχανικά κύματα",d:"Εξίσωση κύματος, ταχύτητα, φάση",e:"🌊",g:"#0c4a6e,#38BDF8"},{k:"sym",n:"Συμβολή και στάσιμα κύματα",d:"Συμβολή, δεσμοί και κοιλίες",e:"〰️",g:"#365314,#A3E635"},{k:"hmk",n:"Ηλεκτρομαγνητικά κύματα",d:"Ιδιότητες και φάσμα",e:"📡",g:"#581c87,#C084FC"},SUBALL]},
  hm:{t:"Ηλεκτρομαγνητισμός",s:[
@@ -690,7 +691,7 @@ const SUBX={
   {k:"strf",n:"Στρεφόμενος αγωγός",d:"Περιστροφή πλαισίου ή ράβδου",e:"🎡",g:"#581c87,#C084FC"},
   {k:"ac",n:"Εναλλασσόμενο ρεύμα",d:"Ενεργός τιμή, πλάτος, ισχύς",e:"⚡",g:"#9d174d,#F472B6"},
   {k:"auto",n:"Αυτεπαγωγή",d:"Πηνίο, ΗΕΔ από αυτεπαγωγή",e:"🪢",g:"#365314,#A3E635"},SUBALL]}};
-const SUBA={kin:KSUB,dyn1:DSUB,dyn2:SUBX.dyn2.s,en:SUBX.en.s,hm:SUBX.hm.s},SUBT={kin:"Κρούσεων",dyn1:"Ταλαντώσεων",dyn2:"Στερεού",en:"Κυμάτων",hm:"Ηλεκτρομαγνητισμού"},SUBN={kin:"Κρούσεις",dyn1:"Ταλαντώσεις",dyn2:"Στερεό",en:"Κύματα",hm:"Ηλεκτρομαγνητισμός"};
+const SUBA={kin:KSUB,dyn1:DSUB,dyn2:SUBX.dyn2.s,kv:SUBX.kv.s,en:SUBX.en.s,hm:SUBX.hm.s},SUBT={kin:"Κρούσεων",dyn1:"Ταλαντώσεων",dyn2:"Στερεού",kv:"Κβαντομηχανικής",en:"Κυμάτων",hm:"Ηλεκτρομαγνητισμού"},SUBN={kin:"Κρούσεις",dyn1:"Ταλαντώσεις",dyn2:"Στερεό",en:"Κύματα",hm:"Ηλεκτρομαγνητισμός",kv:"Κβαντομηχανική"};
 function subMenuX(id){clearTimer();setBg(id);const X=SUBX[id],lv=LEVELS.find(l=>l.id===id),pr=prog(),sf=srcPref();
  let h=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><button class="ex" id="fxm">📐 Τύποι</button><span class="xp">${ICONS[id]}</span></div><h1>${esc(X.t)}</h1><p>Διάλεξε τι θέλεις να δουλέψεις. Στις Συνδυαστικές παίζουν όλα μαζί.</p>${srcRow(sf)}${qnRow()}<div class="tgrid">`;
  X.s.forEach((c,i)=>{if(c.grp)h+=`<div style="grid-column:1/-1;margin:12px 2px 0;font-weight:800;color:var(--glow);letter-spacing:.3px">${esc(c.grp)}</div>`;
@@ -700,7 +701,7 @@ function subMenuX(id){clearTimer();setBg(id);const X=SUBX[id],lv=LEVELS.find(l=>
  $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const c=X.s.find(x=>x.k===b.dataset.k);enter(b,UG(id),()=>{
   if(c.k==="all")return start(sf==="all"?lv:{...lv,srcf:sf},null);
   start({...lv,srcf:sf,title:X.t+" · "+c.n,qs:lv.qs.filter(q=>q.sub===c.k),pk:id+":"+c.k,sub:c.k,numId:id+"_"+c.k},null)})});}
-const SUBM={kin:()=>kinMenu(),dyn1:()=>dynMenu(),dyn2:()=>subMenuX("dyn2"),en:()=>subMenuX("en"),hm:()=>subMenuX("hm")};
+const SUBM={kin:()=>kinMenu(),dyn1:()=>dynMenu(),dyn2:()=>subMenuX("dyn2"),kv:()=>subMenuX("kv"),en:()=>subMenuX("en"),hm:()=>subMenuX("hm")};
 /* ===== Σχεδίασε: τοποθέτηση κομματιών σε σκηνές (πρωτότυπο) ===== */
 const DCOL={v:"#FF9A4D",a:"#7fd1ff"},DF='font-family="Arial"',DM='style="fill:var(--mute)"';
 const dCarG=(d,k)=>`<g transform="scale(${d*k},${k})"><rect x="-22" y="-3" width="44" height="12" rx="4" fill="#e0453a"/><path d="M-12 -3L-7 -11H8L14 -3z" fill="#e0453a"/><path d="M-9.5 -4L-6.2 -9H-1V-4zM1 -4V-9H7L10.5 -4z" fill="#bfe3ff"/><circle cx="-12" cy="9" r="4.6" fill="#1b1b1b"/><circle cx="12" cy="9" r="4.6" fill="#1b1b1b"/><circle cx="-12" cy="9" r="1.8" fill="#bbb"/><circle cx="12" cy="9" r="1.8" fill="#bbb"/><rect x="19" y="0" width="3.4" height="3.6" rx="1" fill="#ffe27a"/></g>`;
@@ -1677,7 +1678,7 @@ function dailyRound(){const m=mget(),now=Date.now(),all=[];LEVELS.forEach(l=>l.q
  start({id:"daily",title:"Ημερήσιος γύρος",sc:"const",tip:"Ξαναδιάβασε τη θεωρία της ενότητας.",qs:pool},pool)}
 function streakNote(x,t){if(t)return"✅ Strike ασφαλές";const al=dailyAlive(x);if(al>0)return"⏳ Κράτα το Strike!";return x.streak>0?"Ξεκίνα νέο Strike 💪":"Ξεκίνα Strike 🔥"}
 const firstCard=()=>`<button class="ftc" id="ft"><span>⚡</span><div><b>Πρώτο τεστ σε 1 λεπτό</b><small>5 ερωτήσεις από όλη την ύλη που έχει ανοίξει</small></div></button>`;
-function firstTest(){const av=LEVELS.filter(l=>unitOpen(l.id)),ok=(l,q)=>!q.num&&(l.id==="kin"||l.id==="kv"||subOpen(l.id,q.sub));
+function firstTest(){const av=LEVELS.filter(l=>unitOpen(l.id)),ok=(l,q)=>!q.num&&(l.id==="kin"||subOpen(l.id,q.sub));
  let P0=shuffle((av.length?av:[LEVELS[0]]).map(l=>({l,a:shuffle(l.qs.filter(q=>ok(l,q)&&(+q.diff||2)===1))})).filter(p=>p.a.length));
  if(!P0.length)P0=shuffle((av.length?av:[LEVELS[0]]).map(l=>({l,a:shuffle(l.qs.filter(q=>ok(l,q)&&(+q.diff||2)<=2))})).filter(p=>p.a.length));
  const qs=[];let k=0,g=0;while(qs.length<5&&P0.some(p=>p.a.length)&&g++<40){const p=P0[k++%P0.length];if(p.a.length){const q=p.a.shift();qs.push({...q,tip:q.tip||p.l.tip})}}
@@ -3023,7 +3024,7 @@ function showTour(){if($$("tour"))return;if(!document.querySelector(".tgrid")){h
 
 /* ===== v45: Μίγμα κεφαλαίων ===== */
 function mixPool(sel,n,sm){const stt=st.get("stat:"+P.code,{}),wl=new Set(mlist()),L=sel.map(id=>LEVELS.find(l=>l.id===id)).filter(Boolean),pools={},out=[],used=new Set();
- L.forEach(l=>{pools[l.id]=l.qs.filter(q=>!q.num&&(l.id==="kin"||l.id==="kv"||subOpen(l.id,q.sub)))});
+ L.forEach(l=>{pools[l.id]=l.qs.filter(q=>!q.num&&(l.id==="kin"||subOpen(l.id,q.sub)))});
  const add=(l,q)=>{const k=hq(q);if(used.has(k))return;used.add(k);out.push({...q,tip:q.tip||l.tip})};
  if(sm){const cand=[];L.forEach(l=>pools[l.id].forEach(q=>{if(wl.has(hq(q)))cand.push([l,q])}));shuffle(cand).slice(0,Math.round(n*.2)).forEach(c=>add(c[0],c[1]))}
  const w=L.map(l=>sm?Math.max(.5,Math.min(1.5,1.5-((stt[l.id]||{e:.5}).e))):1),sw=w.reduce((a,b)=>a+b,0),need=n-out.length,cnt=w.map(x=>Math.floor(need*x/sw));
@@ -3031,7 +3032,7 @@ function mixPool(sel,n,sm){const stt=st.get("stat:"+P.code,{}),wl=new Set(mlist(
  L.forEach((l,i)=>{qpick(pools[l.id].filter(q=>!used.has(hq(q))),cnt[i]).forEach(q=>add(l,q))});
  if(out.length<n){const rest=[];L.forEach(l=>pools[l.id].forEach(q=>{if(!used.has(hq(q)))rest.push([l,q])}));shuffle(rest).slice(0,n-out.length).forEach(c=>add(c[0],c[1]))}
  return shuffle(out).slice(0,n)}
-function mixScreen(){setBg("kin");const av=LEVELS.filter(l=>unitOpen(l.id)&&l.qs.some(q=>!q.num&&(l.id==="kin"||l.id==="kv"||subOpen(l.id,q.sub)))),d=st.get("mix:"+P.code,null)||{};
+function mixScreen(){setBg("kin");const av=LEVELS.filter(l=>unitOpen(l.id)&&l.qs.some(q=>!q.num&&(l.id==="kin"||subOpen(l.id,q.sub)))),d=st.get("mix:"+P.code,null)||{};
  let sel=(d.sel||av.map(l=>l.id)).filter(id=>av.some(l=>l.id===id));if(!sel.length)sel=av.map(l=>l.id);let n=d.n===20?20:10,sm=d.sm!==0;
  const draw=()=>{$.innerHTML=`<div class="top"><button class="ex" id="bk">‹ Αρχική</button><span class="xp">🧩</span></div><h1>Μίγμα κεφαλαίων</h1><p>Διάλεξε ποια κεφάλαια θέλεις να παίξεις όλα μαζί.</p>
   <div class="chips" style="margin:0 0 12px">${av.map(l=>`<button class="chip${sel.includes(l.id)?" on":""}" data-mx="${l.id}">${WORLDS[l.id]?WORLDS[l.id].e+" ":""}${esc(l.title)}</button>`).join("")}</div>
