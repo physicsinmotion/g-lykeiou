@@ -591,7 +591,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v58",APPN=45;
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v59",APPN=45;
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -1607,12 +1607,12 @@ const ruleTxt=k=>k===0?"χωρίς ζωές και χρόνο":RULES[k].h+" ❤�
 const RULES=[{h:null,t:0},{h:5,t:45},{h:5,t:40},{h:5,t:40}];
 function qpool(lv,k){const D=d=>shuffle(lv.qs.filter(q=>q.diff===d&&!q.num));let a;
  if(k===0)a=D(1).slice(0,8).concat(D(2),D(1));
- else if(k===1)a=D(2).concat(D(1),D(3));
- else if(k===2)a=D(2).slice(0,6).concat(D(3),D(2));
- else{const l=mlist(),m=shuffle(lv.qs.filter(q=>l.indexOf(hq(q))>=0)).slice(0,3);a=m.concat(D(2).slice(0,7),D(3).slice(0,2),D(2).slice(7),D(1))}
+ else if(k===1){const e=D(1),m=D(2);a=e.slice(0,3).concat(m.slice(0,5),e.slice(3),m.slice(5),D(3))}
+ else if(k===2){const m=D(2),h=D(3);a=m.slice(0,5).concat(h.slice(0,3),m.slice(5),h.slice(3),D(1))}
+ else{const l=mlist(),m=shuffle(lv.qs.filter(q=>l.indexOf(hq(q))>=0)).slice(0,3);const md=D(2),h=D(3);a=m.concat(h.slice(0,4),md,h.slice(4),D(1))}
  const seen=new Set();a=a.filter(q=>!seen.has(q)&&seen.add(q));
  const cap=[6,4,3,3][k],nn=window.NUMQ?[0,2,2,2][k]:0;let t=0;const keep=[],skip=[];a.forEach(q=>(q.tf&&t++>=cap?skip:keep).push(q));
- return keep.concat(skip).slice(0,10-nn).concat(nn?NUMQ(lv.id,nn,k):[])}
+ const nq=nn?NUMQ(lv.id,nn,k):[];return keep.concat(skip).slice(0,10-nq.length).concat(nq)}
 function qgo(w,k){const lv=LEVELS.find(l=>l.id===w),R=RULES[k];start(lv,qpool(lv,k));S.retry=k===3;S.quest={w,i:k,boss:k===3};const bx=k===3?Math.min(((qget()[w]||{}).bf)||0,2):0;S.hearts=R.h==null?null:R.h+bx;S.hmax=R.h==null?null:R.h+bx;S.tl=pget().nt?0:R.t;S.left=S.tl;S.tqi=-1;quiz()}
 function questReward(s){const{w,i,boss}=S.quest,W=WORLDS[w],qp=qget(),c=qp[w]||(qp[w]={s:[0,0,0],b:0});let h="";
  if(boss){if(!S.failed&&S.hearts>0){const f=!c.b;c.b=1;const cid=f?coFor(w):"";if(cid){const pp=pget();if(!pp.co){pp.co=cid;st.set("prof:"+P.code,pp)}}if(f)setTimeout(()=>cardReveal(w,3,cid?()=>compReveal(cid):null,true),900);h=f?"<p class=\"good\">Νίκησες τον αρχηγό!</p>"+cardHTML(W.cards[3],1,w,3)+(cid?`<div class="cbub ok newco">${coImg(cid)}<div><b>Νέος συνοδηγός: ${COMP[cid].n}!</b> Μπήκε στο όχημά σου και θα σε βοηθά όταν τον χρειαστείς. Τον βλέπεις στο Προφίλ → Το γκαράζ μου.</div></div>`:""):"<p class=\"good\">Νίκησες ξανά τον αρχηγό!</p>"}else h="<p class=\"bad\">Ο αρχηγός κέρδισε αυτή τη φορά. Δοκίμασε ξανά!</p>"}
@@ -2622,12 +2622,12 @@ function start(lv,subset,o){
   if(lv.id==="mix"&&!subset&&lv.sel)return start(lv,mixPool(lv.sel,lv.mxn,lv.sm),{n:lv.mxn});
   const N=(o&&o.n)||(subset?10:qnGet());
   clearTimer();U.s++;U.u[lv.id]=1;U.q=1;lping(true);friendPing();
-  const nn=Math.max(1,Math.round((lv.nn||2)*N/10)),fpool=(!subset&&lv.srcf&&SRCF[lv.srcf])?(p=>p.length>=4?p:null)(lv.qs.filter(SRCF[lv.srcf])):null,base=fpool||subset||(window.NUMQ?(nm=>qpick(lv.qs,N-nm.length).concat(nm))(NUMQ(lv.numId||lv.id,nn,0)):lv.qs);
+  const nn=Math.max(1,Math.round((lv.nn||2)*N/10)),fpool=(!subset&&lv.srcf&&SRCF[lv.srcf])?(p=>p.length>=4?p:null)(lv.qs.filter(SRCF[lv.srcf])):null,base=subset?subset:fpool?qpick(fpool,N):(window.NUMQ?(nm=>qpick(lv.qs,N-nm.length).concat(nm))(NUMQ(lv.numId||lv.id,nn,0)):qpick(lv.qs,N));
   let base2=base;try{if(LEVELS.some(l=>l.id===lv.id)){const wl=mlist(),src=subset||fpool||lv.qs,wr=shuffle(src.filter(q=>!q.num&&wl.indexOf(hq(q))>=0)).slice(0,N===5?1:N>=20?5:3),ws=new Set(wr.map(hq));base2=wr.concat(shuffle(base.filter(q=>q.num||!ws.has(hq(q)))).slice(0,N-wr.length))}}catch(e){base2=base}
   const qs=shuffle(base2).slice(0,N).map(q=>wrapQ(lv,q));
   S={lv,qs,i:0,ok:0,streak:0,xp:0,wrong:[],state:null,dis:new Set(),missed:false,retry:!!subset};
   if(!subset&&N<10){S.quick=1;S.retry=true}
-  try{if(!subset&&LEVELS.some(l=>l.id===lv.id)){const used=new Set(qs.map(q=>hq(q.orig)));const ix=[];qs.forEach((q,i)=>{if(!q.num)ix.push(i)});const so=ix.map(i=>qs[i]).sort((a,b)=>(+a.diff||2)-(+b.diff||2));ix.forEach((i,j)=>{qs[i]=so[j]});Object.defineProperty(S,"ad",{value:{pool:shuffle(lv.qs.filter(q=>!q.num&&!used.has(hq(q)))),used},writable:true,enumerable:false})}}catch(e){S.ad=null}
+  try{if(!subset&&LEVELS.some(l=>l.id===lv.id)){const used=new Set(qs.map(q=>hq(q.orig)));const ix=[];qs.forEach((q,i)=>{if(!q.num)ix.push(i)});const so=ix.map(i=>qs[i]).sort((a,b)=>(+a.diff||2)-(+b.diff||2));ix.forEach((i,j)=>{qs[i]=so[j]});Object.defineProperty(S,"ad",{value:{pool:shuffle((fpool||lv.qs).filter(q=>!q.num&&!used.has(hq(q)))),used},writable:true,enumerable:false})}}catch(e){S.ad=null}
   S.qs.sort((a,b)=>(a.num?9:+a.diff||2)-(b.num?9:+b.diff||2));/* πάντα πρώτα οι εύκολες */
   quiz();
 }
