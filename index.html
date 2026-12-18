@@ -591,7 +591,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v76",APPN=45;
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v77",APPN=45;
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -2911,12 +2911,19 @@ const chH=s=>{let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))
 const chMed=i=>["🥇","🥈","🥉"][i]||(i+1)+".";
 const chFmt=s=>Math.floor(s/60)+"′"+String(s%60).padStart(2,"0")+"″";
 /* Challenge: 4 εύκολες, 4 μέτριες, 2 δύσκολες, από τις εύκολες προς τις δύσκολες. Χρόνος ανάλογα με τη δυσκολία. */
-function chQs(m,att){att=att||0;const ls=LEVELS.filter(l=>CHAL_Q[l.id]),left={},slots=[],need=new Map();ls.forEach(l=>left[l.id]=CHAL_Q[l.id]);
-  while(ls.some(l=>left[l.id]>0))ls.forEach(l=>{if(left[l.id]>0){slots.push(l);left[l.id]--}});
-  slots.forEach((l,i)=>{const d=[1,1,1,1,2,2,2,2,3,3][i]||2,k=l.id+"|"+d;need.set(k,{l,d,n:(need.has(k)?need.get(k).n:0)+1})});
-  const out=[];need.forEach(({l,d,n})=>{let c=l.qs.filter(q=>(+q.diff||2)===d&&!q.tf&&!q.num);if(c.length<n)c=l.qs.filter(q=>!q.num&&!q.tf);
-    const so=c.map(q=>({q:q,k:chH(m+"|"+hq(q))})).sort((a,b)=>a.k-b.k),L=so.length,o=(att*n)%Math.max(L,n);/* κάθε προσπάθεια παίρνει άλλο κομμάτι της ταξινομημένης λίστας */
-    for(let j=0;j<n&&j<L;j++)out.push({...so[(o+j)%L].q,tip:l.tip})});
+/* Ύλη του Challenge ανά μήνα (σύνολο 10 ερωτήσεις). Κάθε κεφάλαιο: αριθμός ή λίστα από {n, subs (υποενότητες), ex/inn (λέξεις στην εκφώνηση)}.
+   Δεκέμβρης: συμβολή · Ιανουάριος: στάσιμα · Φεβρουάριος: μαγνητικό πεδίο · Μάρτιος: επαγωγή · Απρίλιος–Μάιος: επανάληψη. Μετά μένει η διάταξη του Μαΐου. */
+const ST="στ[άα]σιμ",MG=["mp","biot","lap","amp","strf"],EP=["ep","euth","auto","ac"],WV=["mech","sym"];
+const CHAL_PLAN={"2026-12":{kin:3,dyn1:3,en:[{n:4,subs:WV,ex:ST}]},"2027-01":{kin:2,dyn1:2,en:[{n:3,subs:WV,ex:ST},{n:3,inn:ST}]},"2027-02":{kin:1,dyn1:2,en:2,hm:[{n:5,subs:MG}]},"2027-03":{kin:1,dyn1:1,en:2,hm:[{n:2,subs:MG},{n:4,subs:EP}]},"2027-04":{kin:2,dyn1:2,en:3,hm:3},"2027-05":{kin:2,dyn1:2,en:2,hm:4}};
+const chalQ=m=>{const ks=Object.keys(CHAL_PLAN).sort();let k=ks[0];ks.forEach(x=>{if(x<=m)k=x});return CHAL_PLAN[k]};
+const cqOk=(o,q)=>{if(o.subs&&o.subs.indexOf(q.sub)<0)return false;const t=(q.q||"")+" "+(q.why||"");if(o.ex&&new RegExp(o.ex,"i").test(t))return false;if(o.inn&&!new RegExp(o.inn,"i").test(t))return false;return true};
+function chQs(m,att){att=att||0;const Q=chalQ(m),ls=[],left={},slots=[],need=new Map();
+  LEVELS.forEach(l=>{const v=Q[l.id];if(!v)return;(Array.isArray(v)?v:[v]).forEach((sp,j)=>{const o=typeof sp==="object"?sp:{n:sp},key=l.id+"#"+j;ls.push({l,o,key});left[key]=o.n})});
+  while(ls.some(x=>left[x.key]>0))ls.forEach(x=>{if(left[x.key]>0){slots.push(x);left[x.key]--}});
+  slots.forEach((x,i)=>{const d=[1,1,1,1,2,2,2,2,3,3][i]||2,k=x.key+"|"+d;need.set(k,{x,d,n:(need.has(k)?need.get(k).n:0)+1})});
+  const out=[];need.forEach(({x,d,n})=>{const l=x.l,ok=q=>cqOk(x.o,q);let c=l.qs.filter(q=>(+q.diff||2)===d&&!q.tf&&!q.num&&ok(q));if(c.length<n)c=l.qs.filter(q=>!q.num&&!q.tf&&ok(q));
+    const so=c.map(q=>({q:q,k:chH(m+"|"+hq(q))})).sort((a,b)=>a.k-b.k),L=so.length,of=(att*n)%Math.max(L,n);/* κάθε προσπάθεια παίρνει άλλο κομμάτι της ταξινομημένης λίστας */
+    for(let j=0;j<n&&j<L;j++)out.push({...so[(of+j)%L].q,tip:l.tip})});
   return out.sort((a,b)=>(+a.diff||2)-(+b.diff||2))}
 const cpt=()=>{S.pts=(S.pts||0)+100+Math.round(50*Math.max(S.left||0,0)/(S.tl||1))};
 const chRec=m=>st.get("chal:"+P.code+":"+m,{tries:0,best:null});
