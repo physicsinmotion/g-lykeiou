@@ -315,6 +315,10 @@ body.hbig main{max-width:1180px}.rtmr~#rtr .r3.h{width:min(80vw,calc(36vh*2))}bo
 .xpg{display:flex;align-items:center;gap:8px}.gb{font:inherit;font-size:20px;line-height:1;color:var(--text);background:rgba(23,40,63,.78);border:1.5px solid var(--line);border-radius:12px;padding:3px 10px 7px;cursor:pointer;position:relative}.gb i{position:absolute;top:3px;right:5px;width:8px;height:8px;border-radius:50%;background:#e0475b}
 .mnl{display:grid;gap:6px}.mnl .btn{margin:0;text-align:left;padding:11px 14px;font-size:15px;border-radius:14px;min-height:0}#pov .wc h2{margin:0 0 10px;font-size:20px}#pvk{padding:11px 14px!important;font-size:15px!important}
 body.hb main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+/* ταμπλετ όρθιο: μεγαλύτερο μενού για να γεμίζει η οθόνη */
+@media (orientation:portrait) and (min-width:680px) and (min-height:900px){body.hb main,body.hb .gbar{zoom:1.1}}
+@media (orientation:portrait) and (min-width:760px) and (max-width:899px) and (min-height:1150px){body.hb main,body.hb .gbar{zoom:1.2}}
+@media (orientation:portrait) and (min-width:900px) and (min-height:1150px){body.hb main,body.hb .gbar{zoom:1.2}}
 .fav{display:inline-block;width:54px;height:26px;flex:none;margin-right:8px;vertical-align:middle}.fav svg{width:100%;height:100%;display:block}.fri .fav{margin-right:10px}.tgl2{display:flex;gap:4px;padding:4px;margin:2px 0 10px;border-radius:16px;background:rgba(10,16,40,.45);border:1px solid rgba(255,255,255,.12)}.tgl2 button{flex:1;border:0;border-radius:12px;padding:10px 8px;font:700 14px system-ui;color:var(--mute);background:transparent;cursor:pointer;min-height:42px}.tgl2 button.on{color:#2a1700;background:linear-gradient(180deg,#ffd86b,#ff9a3d)}.tgl2 button:focus-visible{outline:2px solid #fff;outline-offset:2px}.gbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:4px;width:min(100%,520px);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(66,82,126,.94),rgba(18,26,50,.96));border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 28px rgba(0,0,0,.5),0 3px 0 rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .gbar .gb{position:relative;flex:1 1 0;min-width:34px;height:46px;display:flex;align-items:center;justify-content:center;gap:0;padding:0;border:0;border-radius:20px;background:transparent;color:#dfe6f7;font:700 13px system-ui,sans-serif;letter-spacing:.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:flex-grow .25s,background .2s,transform .12s}
 .gbar .gb .gi{display:block;width:28px;height:28px;flex:none;transition:transform .18s}
@@ -595,7 +599,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v151",APPN=45;
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v152",APPN=45;
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -1249,7 +1253,7 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
  if(modes.length>1)$$("hmd").onclick=e=>{e.stopPropagation();st.set("herom",nx[0]);heroInit()}}
  let W=0,H=0;const fit=()=>{const d=Math.min(2,window.devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};fit();
  car.style.display=md==="kin"?"":"none";cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=null;
- const CW=()=>car.getBoundingClientRect().width||68,GY=()=>H-12,col=getComputedStyle(document.body).getPropertyValue("--glow").trim()||"#FF9A4D";
+ const CW=()=>car.offsetWidth||68,GY=()=>H-12,col=getComputedStyle(document.body).getPropertyValue("--glow").trim()||"#FF9A4D";
  const f2=v=>(Math.abs(v)<.005?0:v).toFixed(2).replace(".",","),f1=v=>(+v).toFixed(1).replace(".",",");
  const place=(px,tilt)=>{car.style.transform=`translateX(${px}px)${tilt?` rotate(${tilt}deg)`:""}`};
  const spin=s=>car.style.setProperty("--ws",s>.05?(1.2/(s+.2))+"s":"99s");
@@ -1267,7 +1271,7 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
   bt.innerHTML=`<button id="hk">Ελατήριο: ${KN[ki]}</button><button id="hdp">${damp?"Απόσβεση: ναι":"Απόσβεση: όχι"}</button>`;
   $$("hk").onclick=e=>{e.stopPropagation();ki=(ki+1)%3;st.set("herok",ki);w=2*Math.PI/TS[ki];k=m*w*w;$$("hk").textContent="Ελατήριο: "+KN[ki];A0=Math.sqrt(x*x+u*u/(w*w));tr=t;tc=[]};
   $$("hdp").onclick=e=>{e.stopPropagation();damp=damp?0:1;st.set("herod",damp);$$("hdp").textContent=damp?"Απόσβεση: ναι":"Απόσβεση: όχι";A0=Math.sqrt(x*x+u*u/(w*w));tr=t};
-  const px2x=cx=>{const r=h.getBoundingClientRect();return Math.max(-AM,Math.min(AM,((cx-r.left)-BW/2-xe())/S()))};
+  const px2x=cx=>{const r=h.getBoundingClientRect();return Math.max(-AM,Math.min(AM,((cx-r.left)/(h.offsetWidth?h.getBoundingClientRect().width/h.offsetWidth:1)-BW/2-xe())/S()))};
   cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}drag=true;x=px2x(e.clientX);u=0;lp=[{t:performance.now(),x}]};
   cv.onpointermove=e=>{if(drag){x=px2x(e.clientX);u=0;lp.push({t:performance.now(),x});if(lp.length>6)lp.shift()}};
   const up=()=>{if(!drag)return;drag=false;const a=lp[0],b=lp[lp.length-1];fu=0;if(a&&b&&performance.now()-b.t<120&&b.t-a.t>20)fu=Math.max(-1.4,Math.min(1.4,(b.x-a.x)/((b.t-a.t)/1e3)));u=fu;A0=Math.sqrt(x*x+u*u/(w*w));tr=t;tc=[]};cv.onpointerup=up;cv.onpointercancel=up;
@@ -1291,7 +1295,7 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
  else if(md==="dyn2"){
   const US=[.5,1,1.5,2],Rm=.3,Rp=34;let x=-Rp,trail=[],gd=false;const u=()=>US[st.get("heru",1)%US.length],S=()=>W*.16;
   bt.innerHTML=`<button id="hu">u<sub>cm</sub> = ${f1(u())} m/s</button>`;cyc("hu","heru",US,v=>`u<sub>cm</sub> = ${f1(v)} m/s`,()=>{trail=[]},1);
-  const gx=e=>e.clientX-h.getBoundingClientRect().left;cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}gd=true;x=gx(e)};cv.onpointermove=e=>{if(gd)x=Math.max(-Rp,Math.min(W+Rp,gx(e)))};cv.onpointerup=cv.onpointercancel=()=>{gd=false};
+  const gx=e=>(e.clientX-h.getBoundingClientRect().left)/(h.offsetWidth?h.getBoundingClientRect().width/h.offsetWidth:1);cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}gd=true;x=gx(e)};cv.onpointermove=e=>{if(gd)x=Math.max(-Rp,Math.min(W+Rp,gx(e)))};cv.onpointerup=cv.onpointercancel=()=>{gd=false};
   frame=dt=>{if(!gd)x+=u()*S()*dt;if(x>W+Rp){x=-Rp;trail=[]}const gy=GY(),cy=gy-Rp,th=x/Rp;ground();
    /* ίχνος σημείου της περιφέρειας (κυκλοειδής) */const px=x-Rp*Math.sin(th),py=cy+Rp*Math.cos(th);trail.push([px,py]);if(trail.length>400)trail.shift();
    g.strokeStyle="rgba(255,255,255,.35)";g.setLineDash([2,4]);g.lineWidth=1.5;g.beginPath();trail.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([]);
@@ -1307,7 +1311,7 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
  else if(md==="en"){
   const FS=[.5,1,1.5],LS=[.8,1.2,1.6],PX=100;let sel=null,Amp=20,dr=false,sy=0,a0=20;const f=()=>FS[st.get("herf",1)%FS.length],lam=()=>LS[st.get("herl",1)%LS.length];
   bt.innerHTML=`<button id="hf">f = ${f1(f())} Hz</button><button id="hl">λ = ${f1(lam())} m</button>`;cyc("hf","herf",FS,v=>`f = ${f1(v)} Hz`,null,1);cyc("hl","herl",LS,v=>`λ = ${f1(v)} m`,null,1);
-  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}dr=true;sy=e.clientY;a0=Amp;sel=Math.max(0,Math.round((e.clientX-h.getBoundingClientRect().left)/9))};cv.onpointermove=e=>{if(dr)Amp=Math.max(8,Math.min(34,a0+(sy-e.clientY)/2))};cv.onpointerup=cv.onpointercancel=()=>{dr=false};
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}dr=true;sy=e.clientY;a0=Amp;sel=Math.max(0,Math.round((e.clientX-h.getBoundingClientRect().left)/(h.offsetWidth?h.getBoundingClientRect().width/h.offsetWidth:1)/9))};cv.onpointermove=e=>{if(dr)Amp=Math.max(8,Math.min(34,a0+(sy-e.clientY)/2))};cv.onpointerup=cv.onpointercancel=()=>{dr=false};
   frame=()=>{const y0=GY()-34,A=Amp,N=Math.floor(W/9),hi=sel===null?Math.floor(N*.45):Math.min(N,sel);
    g.strokeStyle="rgba(255,255,255,.15)";g.lineWidth=1;g.beginPath();g.moveTo(0,y0);g.lineTo(W,y0);g.stroke();
    const Y=xp=>y0-A*Math.sin(2*Math.PI*(f()*t-xp/(lam()*PX)));
@@ -1324,7 +1328,7 @@ function heroInit(){const h=document.getElementById("hero");if(!h||!h.classList.
   const BS=[1,2,3];let ph=0,ox=null,oy=null,mv=0,sx=0,sy=0,dg=false;const B=()=>BS[st.get("herb",0)%BS.length],sg=()=>st.get("herq",0)?-1:1;
   bt.innerHTML=`<button id="hb">B = ${B()} T</button><button id="hq">${sg()>0?"q > 0":"q < 0"}</button>`;cyc("hb","herb",BS,v=>`B = ${v} T`);
   $$("hq").onclick=e=>{e.stopPropagation();st.set("herq",st.get("herq",0)?0:1);$$("hq").textContent=sg()>0?"q > 0":"q < 0"};
-  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}dg=true;mv=0;sx=e.clientX;sy=e.clientY};cv.onpointermove=e=>{if(!dg)return;mv=Math.max(mv,Math.hypot(e.clientX-sx,e.clientY-sy));if(mv>8){const r=h.getBoundingClientRect();ox=Math.max(52,Math.min(W-52,e.clientX-r.left));oy=Math.max(96,Math.min(H-46,e.clientY-r.top))}};cv.onpointerup=()=>{if(dg&&mv<8){st.set("herq",st.get("herq",0)?0:1);$$("hq").textContent=sg()>0?"q > 0":"q < 0"}dg=false};cv.onpointercancel=()=>{dg=false};
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(z){}dg=true;mv=0;sx=e.clientX;sy=e.clientY};cv.onpointermove=e=>{if(!dg)return;mv=Math.max(mv,Math.hypot(e.clientX-sx,e.clientY-sy));if(mv>8){const r=h.getBoundingClientRect();ox=Math.max(52,Math.min(W-52,(e.clientX-r.left)/(h.offsetWidth?h.getBoundingClientRect().width/h.offsetWidth:1)));oy=Math.max(96,Math.min(H-46,(e.clientY-r.top)/(h.offsetWidth?h.getBoundingClientRect().width/h.offsetWidth:1)))}};cv.onpointerup=()=>{if(dg&&mv<8){st.set("herq",st.get("herq",0)?0:1);$$("hq").textContent=sg()>0?"q > 0":"q < 0"}dg=false};cv.onpointercancel=()=>{dg=false};
   frame=dt=>{const cx=ox===null?W*.55:ox,cy=oy===null?GY()-44:oy,R=42/B(),om=2.4*B()/1;ph+=sg()*om*dt*(-1);
    g.fillStyle="rgba(255,255,255,.3)";g.font="600 11px system-ui";g.textAlign="center";for(let xx=14;xx<W;xx+=26)for(let yy=88;yy<H-6;yy+=22)g.fillText("×",xx,yy);g.textAlign="start";txt("B (προς τα μέσα)",8,H-8,"rgba(255,255,255,.6)");txt("Σύρε το φορτίο · άγγιξε: αλλαγή q",W-8,H-8,"rgba(255,255,255,.7)","600 10px system-ui","end");
    g.setLineDash([3,4]);g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=1;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();g.setLineDash([]);
