@@ -632,6 +632,20 @@ div.hch{background:none}
 .hm2 .hm2c{gap:0!important}.hm2 .hm2c>b{margin:4px 0 2px}.hm2 .hm2c>small{line-height:1.3}
 .tgrid:not(.hsl) .tile .tb{margin-top:2px}.tgrid .tile .tb small{display:block;line-height:1.35;margin-top:3px}.tgrid:not(.hsl) .tile .tb b{padding-right:26px}
 @media (orientation:landscape) and (max-height:480px){.gbar.hint .gb{flex-direction:row;height:40px;gap:6px;font-size:11px}}
+
+/* ήρεμα χρώματα: έντονη μόνο η κύρια κάρτα, ένα χρώμα ανά κεφάλαιο (--ch από setBg) */
+:root{--ch:#6ea8ff;--dk:#04102e}
+@supports (color:color-mix(in srgb,red 50%,blue)){
+.hm2 .hm2c,.labrow{background:color-mix(in srgb,var(--panel) 90%,transparent)!important;border:1.5px solid var(--line)!important;box-shadow:none!important}
+.hm2 .hm2c>span{display:grid!important;place-items:center;width:42px;height:42px;border-radius:13px;font-size:22px!important;background:var(--ic,#7a3da8)}
+.hm2 .hch{--ic:linear-gradient(135deg,#7a3da8,#b457b0)}.hm2 .hmerr{--ic:linear-gradient(135deg,#9c4a20,#d98a34)}.hm2 #mx{--ic:linear-gradient(135deg,#0d7c86,#2563eb)}
+.hm2c.hglow,.hm2c.hglow:after{animation:none!important}.hm2c.hglow:after{display:none}
+.chb{background:color-mix(in srgb,var(--panel) 92%,transparent)!important;border:1.5px solid var(--line)!important;box-shadow:none!important}
+.chb>span:first-child,.chb>i:first-child{border-radius:13px;background:var(--ic,linear-gradient(135deg,#2f6fdc,#4cd9a0))!important}
+#pcl{--ic:linear-gradient(135deg,#7c3aed,#22b8d8)}#pa{--ic:linear-gradient(135deg,#8a3fa8,#e0794f)}
+.chb>span:first-child,.chb>i:first-child{width:46px!important;height:46px!important;min-width:46px;display:grid!important;place-items:center;flex:none;align-self:center;margin:0!important}
+.tgrid:not(.hsl) .tile[data-k]{background:linear-gradient(150deg,color-mix(in srgb,var(--ch) calc(74% - var(--i)*3%),var(--dk,#04102e)),color-mix(in srgb,var(--ch) calc(38% - var(--i)*2%),var(--dk,#04102e)))!important;border-color:color-mix(in srgb,var(--ch) 55%,transparent)!important;box-shadow:none!important}
+}
 </style><link rel="stylesheet" href="katex/katex.min.css"><script src="katex/katex.min.js"></script><style>.htb{overflow-x:auto;scrollbar-width:none}.htb::-webkit-scrollbar{display:none}.htb{grid-auto-columns:minmax(60px,1fr)!important}.hwc{margin:10px 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}.hwc b{display:block;margin-bottom:6px}.hwi{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}.hwi small{color:#aeb4e0;display:block}.hwb{height:8px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin:6px 0}.hwb i{display:block;height:100%;background:linear-gradient(90deg,#38d39f,#7be0ff)}.tcode{font:800 34px system-ui;letter-spacing:4px;margin:8px 0}.path{padding-top:34px}.nd{margin-bottom:30px}.nt{white-space:nowrap;font-size:15px}.trl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}.mcar{position:absolute;left:0;top:0;width:64px;pointer-events:none;will-change:transform;filter:drop-shadow(0 4px 6px #0008);z-index:3}.mcar svg{display:block;width:100%;height:auto}.dust{position:absolute;width:10px;height:10px;border-radius:50%;background:#e8dcc8;opacity:.6;pointer-events:none;animation:dstx .7s ease-out forwards}@keyframes dstx{to{transform:translate(var(--dx),-10px) scale(2.4);opacity:0}}.fin{position:relative;margin:6px 0 14px;text-align:center;padding:14px;border-radius:14px;background:rgba(15,27,45,.72);border:2px dashed #46557a;color:var(--mute);font-weight:700;transition:all .5s}.fin.on{border:2px solid #ffd24d;color:#ffd24d;box-shadow:0 0 24px -4px #ffd24d}.fin .tr{display:inline-block}.htb.hts{margin:-6px 0 14px}.htb.hts button{flex-direction:row!important;justify-content:center;font-size:13px!important;padding:9px 4px!important}.eqrow{padding:5px;border-radius:12px;border:2px solid transparent;margin-bottom:6px!important}.eqrow:has(input:checked){border-color:#2ecc71;background:rgba(46,204,113,.14)}.eqrow input[type=radio]{-webkit-appearance:none;appearance:none;width:32px!important;height:32px;min-width:32px;flex:none;border-radius:50%;border:2px solid #7a86a8;background:transparent;padding:0;margin:0!important}.eqrow input[type=radio]:checked{background:#2ecc71 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat;border-color:#2ecc71}</style><style id="uifix">
 /* μεγαλύτερη περιοχή αφής χωρίς να αλλάζει η εμφάνιση */
 .ex,.tipq,.hmk,#mn,#pvx,.hero.gh .hsw button,.hero.gh .hbt button{position:relative}
@@ -643,7 +657,7 @@ div.hch{background:none}
 #lbtl:empty{display:none}
 .xpg .xp{white-space:nowrap}
 @media (max-width:430px){.cr span{white-space:normal;font-size:12.5px;padding:7px 12px;line-height:1.35}#app .top h1{font-size:23px}}
-@media (max-width:419px){.hero.gh .hrd{right:118px}.hero.gh .hsw{left:auto;right:6px;top:6px}.hero.gh .hbt{top:52px}}@media (max-width:370px){#app .top h1{font-size:20px}.xpg .xp{font-size:18px}.top .ex{padding:6px 8px;font-size:13px;white-space:nowrap}}
+@media (max-width:419px){.hero.gh .hrd{right:148px}.hero.gh .hsw{left:auto;right:6px;top:6px}.hero.gh .hbt{top:52px}}@media (max-width:370px){#app .top h1{font-size:20px}.xpg .xp{font-size:18px}.top .ex{padding:6px 8px;font-size:13px;white-space:nowrap}}
 /* κινητό στο πλάι: χαμηλή κάτω μπάρα, να μένει χώρος για το περιεχόμενο */
 @media (orientation:landscape) and (max-height:480px){.gbar{padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px))!important}.gbar .gb{flex-direction:row!important;gap:6px!important;height:42px!important;min-height:0!important;padding:0 3px!important}.gbar .lb{max-width:none!important;overflow:visible!important}.gbar .gi,.gbar .gi svg{width:22px!important;height:22px!important}}
 </style></head><body><main id="app"></main>
@@ -664,7 +678,7 @@ const $=document.getElementById("app"),$$=i=>document.getElementById(i);
 /* ---- Αποστολή αποτελεσμάτων στον καθηγητή (προαιρετική) ----
    Βάλε εδώ τη διεύθυνση του Google Apps Script (βλέπε ΟΔΗΓΙΕΣ) και το ίδιο κλειδί με του script.
    Αν η RESULTS_URL είναι κενή, δεν στέλνεται τίποτα. */
-const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v225",APPN=45;
+const RESULTS_URL="https://script.google.com/macros/s/AKfycbzvxoYBHHXiyPchRtgH__PbUsevJ93eDoHEIiQew7c8GiWmju_m_TMogoWc4ByvrJw/exec",RESULTS_KEY="pim-2026-xyz",APPV="pimG-v226",APPN=45;
 /* ίδιο origin με τις εφαρμογές Α΄ και Β΄ (github.io): όλα τα κλειδιά με πρόθεμα pimG: για να μη μπλέκονται */
 const SKP="pimG:",st={get(k,d){try{return JSON.parse(localStorage.getItem(SKP+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(SKP+k,JSON.stringify(v))}catch(e){}}};
 const voc=n=>{n=String(n||"").trim();if(!/^[Α-Ωα-ωΆ-Ώά-ώϊϋΐΰ]+$/.test(n))return n;const l=n.toLowerCase();
@@ -1568,7 +1582,8 @@ const BG={
  en:`<div class="sky" style="background:linear-gradient(#06102a,#0b3a4a 70%)"></div><span class="moon">🌙</span><span class="fl" style="top:58%;font-size:36px;animation-duration:55s">🏄</span>${par(WAVE("#0c4a5a"),"26%",14,"background-size:300px 100%;opacity:.9")}${par(WAVE("#083444"),"18%",9,"background-size:300px 100%")}`,
  hm:`<div class="sky" style="background:linear-gradient(#0b0f24,#1c1440 60%,#33164d)"></div><div class="grid"></div>${Array.from({length:14},(_,i)=>`<i class="sp" style="left:${(i*37)%100}%;animation-delay:${(i*.7)%5}s;animation-duration:${4+i%4}s"></i>`).join("")}<span class="bolt">⚡</span>`,
  kv:`<div class="sky" style="background:radial-gradient(ellipse at 80% 90%,#4a1d3b,#120716 60%)"></div><div class="stars"></div><div class="stars s2"></div><div class="planet"></div><span class="fl" style="top:22%;animation-duration:38s">💡</span>`};
-function setBg(k){document.body.classList.remove("sg","hb");let b=document.getElementById("bg");if(!b){b=document.createElement("div");b.id="bg";document.body.insertBefore(b,document.body.firstChild)}const key=BG[k]?k:"kin";if(b._k!==key){b._k=key;b.innerHTML=BG[key]}}
+function chCol(k){try{const c=(WORLDS[k]||{}).c;if(!c)return;const v=[1,3,5].map(i=>parseInt(c.substr(i,2),16)),r=document.documentElement.style;r.setProperty("--ch",c);r.setProperty("--dk",v[1]>v[0]&&v[1]>v[2]?"#03261f":v[0]>v[2]?"#5a0f1a":"#04102e")}catch(e){}}
+function setBg(k){chCol(k);document.body.classList.remove("sg","hb");let b=document.getElementById("bg");if(!b){b=document.createElement("div");b.id="bg";document.body.insertBefore(b,document.body.firstChild)}const key=BG[k]?k:"kin";if(b._k!==key){b._k=key;b.innerHTML=BG[key]}}
 const VEH={kin:["🚗",""],dyn1:["🎢",""],dyn2:["🛞",""],en:["🏄",""],hm:["⚡",""],kv:["💡",""]};
 const WORLDS={
  kin:{n:"Πίστα Συγκρούσεων",e:"💥",c:"#FB923C",g:"#7c2d12,#5a1d4a",story:"Στο κέντρο δοκιμών τα οχήματα συγκρούονται ξανά και ξανά. Με ορμή και ενέργεια θα προβλέψεις κάθε σύγκρουση, κεντρική ή πλάγια. Πέρασε 3 σημεία ελέγχου και νίκησε τον Οδηγό Δοκιμών.",boss:"Ο Οδηγός Δοκιμών",cards:[["🧮","Τζον Γουόλις (1616–1703)","Μελέτησε τις ανελαστικές κρούσεις και την ποσότητα κίνησης."],["🎱","Κρίστιαν Χόιχενς (1629–1695)","Βρήκε τους κανόνες της ελαστικής κρούσης."],["🍏","Ισαάκ Νεύτων (1643–1727)","Μελέτησε πειραματικά κρούσεις σφαιρών που κρέμονταν σαν εκκρεμή."],["💥","Οδηγός Δοκιμών","Νίκησες τον Οδηγό Δοκιμών! Κεντρικές και πλάγιες κρούσεις δεν έχουν μυστικά για σένα."]]},
